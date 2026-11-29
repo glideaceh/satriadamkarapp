@@ -5482,25 +5482,3 @@ body:not(.riwayat-active) #riwayat-load-more-trigger,
 .sub-modal-backdrop.sub-modal-backdrop--elevated {
     z-index: 100000 !important;
 }
-
-/* Kunci penuh layar login saat belum login / sudah logout */
-body.auth-locked {
-    overflow: hidden !important;
-}
-
-body.auth-locked #auth-screen-overlay {
-    display: flex !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: 2147483647 !important;
-}
-
-body.auth-locked .app-container,
-body.auth-locked .bottom-nav,
-body.auth-locked #modal-backdrop,
-body.auth-locked #sub-modal-backdrop {
-    display: none !important;
-}
