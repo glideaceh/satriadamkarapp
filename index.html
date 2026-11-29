@@ -2358,6 +2358,113 @@ document.addEventListener("DOMContentLoaded", function() {
                 options: { responsive: true, maintainAspectRatio: false, cutout: '76%', plugins: { legend: { display: false }, tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 10, bodyFont: { size: 11, family: 'Inter' } } } }
             });
         });
+        
+const AUTH_SESSION_TOKEN_KEY = 'satriaDamkarAdminSessionToken';
+
+function getStoredAuthToken() {
+    return (
+        sessionStorage.getItem(AUTH_SESSION_TOKEN_KEY) ||
+        localStorage.getItem(AUTH_SESSION_TOKEN_KEY) ||
+        ''
+    ).trim();
+}
+
+function setStoredAuthToken(token) {
+    const clean = String(token || '').trim();
+    if (clean) {
+        sessionStorage.setItem(AUTH_SESSION_TOKEN_KEY, clean);
+        localStorage.setItem(AUTH_SESSION_TOKEN_KEY, clean);
+    } else {
+        sessionStorage.removeItem(AUTH_SESSION_TOKEN_KEY);
+        localStorage.removeItem(AUTH_SESSION_TOKEN_KEY);
+    }
+}
+
+function handleUnauthorizedSessionResponse(res) {
+    if (res && (res.status === 'unauthorized' || res.code === 401)) {
+        setStoredAuthToken('');
+        if (typeof clearAdminAuthSession === 'function') {
+            clearAdminAuthSession();
+        }
+        if (typeof setAuthLockState === 'function') {
+            setAuthLockState(false);
+        }
+        if (typeof showCoolToast === 'function') {
+            showCoolToast('Sesi Berakhir', res.message || 'Silakan login kembali.', 'warning');
+        }
+        return true;
+    }
+    return false;
+}
+
+(function installGasAuthFetchInterceptor() {
+    if (typeof window === 'undefined' || typeof window.fetch !== 'function' || window.__gasAuthFetchInstalled) {
+        return;
+    }
+    window.__gasAuthFetchInstalled = true;
+    
+    const originalFetch = window.fetch.bind(window);
+    const publicPostActions = [
+        'loginAdmin',
+        'requestRegisterOtp',
+        'verifyAndRegisterAdmin',
+        'requestForgotPasswordOtp',
+        'verifyAndResetPassword',
+        'logoutAdmin',
+        'checkSessionToken'
+    ];
+    
+    window.fetch = async function(input, init = {}) {
+        const rawUrl = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+        const isGasRequest = typeof GAS_URL === 'string' && GAS_URL && rawUrl.indexOf(GAS_URL) === 0;
+        
+        if (!isGasRequest) {
+            return originalFetch(input, init);
+        }
+        
+        const method = (init && init.method ? init.method : 'GET').toUpperCase();
+        const token = getStoredAuthToken();
+        let finalInput = input;
+        const finalInit = { ...init };
+        let skipUnauthorizedLock = false;
+        
+        if (method === 'GET') {
+            const urlObj = new URL(rawUrl);
+            const actionName = urlObj.searchParams.get('action') || '';
+            if (actionName === 'checkSessionToken') {
+                skipUnauthorizedLock = true;
+            }
+            if (token && !urlObj.searchParams.get('sessionToken')) {
+                urlObj.searchParams.set('sessionToken', token);
+            }
+            finalInput = typeof input === 'string' ? urlObj.toString() : new Request(urlObj.toString(), input);
+        } else if (method === 'POST' && typeof finalInit.body === 'string') {
+            try {
+                const parsedBody = JSON.parse(finalInit.body);
+                const actionName = parsedBody && parsedBody.action ? parsedBody.action : '';
+                if (publicPostActions.indexOf(actionName) !== -1) {
+                    skipUnauthorizedLock = true;
+                }
+                if (publicPostActions.indexOf(actionName) === -1 && token && !parsedBody.sessionToken) {
+                    parsedBody.sessionToken = token;
+                    finalInit.body = JSON.stringify(parsedBody);
+                }
+            } catch (_) {}
+        }
+        
+        const response = await originalFetch(finalInput, finalInit);
+        
+        if (!skipUnauthorizedLock) {
+            try {
+                const cloned = response.clone();
+                const jsonRes = await cloned.json();
+                handleUnauthorizedSessionResponse(jsonRes);
+            } catch (_) {}
+        }
+        
+        return response;
+    };
+})();
 
 // Normalisasi nama menu/role agar cocok walau ada perbedaan spasi/huruf kapital
 function normalizeAccessKey(val) {
@@ -10612,7 +10719,10 @@ function isDashboardPageActive() {
 // --- 1. MEMUAT 4 MENU CARD UTAMA (TOTAL PENANGANAN, ARMADA, PERSONEL, POS) ---
 function loadDashboardStats() {
     if (typeof GAS_URL === 'undefined' || !GAS_URL) return Promise.resolve();
-
+    if (typeof getStoredAuthToken === 'function' && !getStoredAuthToken()) {
+        return Promise.resolve();
+    }
+    
     return fetch(GAS_URL + '?action=getDashboardStats')
         .then(res => res.json())
         .then(res => {
@@ -10624,12 +10734,12 @@ function loadDashboardStats() {
                     'val-personel': data.personelDamkar ?? 0,
                     'val-total-pos': data.totalPos ?? 0
                 };
-
+                
                 Object.entries(cardsMap).forEach(([id, val]) => {
                     const el = document.getElementById(id);
                     if (el) el.textContent = val;
                 });
-            } else {
+            } else if (res && res.status !== 'unauthorized' && res.code !== 401) {
                 console.error('Gagal memuat statistik dashboard:', res && res.message ? res.message : 'Respon kosong');
             }
         })
@@ -10784,7 +10894,10 @@ function updateLineChart(labels, datasets) {
 
 function loadDashboardCharts() {
     if (typeof GAS_URL === 'undefined' || !GAS_URL) return Promise.resolve();
-
+    if (typeof getStoredAuthToken === 'function' && !getStoredAuthToken()) {
+        return Promise.resolve();
+    }
+    
     return fetch(GAS_URL + '?action=getDashboardChartsData')
         .then(res => res.json())
         .then(res => {
@@ -12552,7 +12665,7 @@ if (overlay) overlay.classList.add('auth-hidden');
 if (passEl) passEl.value = '';
 showToastNotification('Login Berhasil', 'Selamat datang kembali, ' + (userData.nama || 'Admin') + '!', 'success');
 } else {
-showToastNotification('Login Gagal', (res && res.message) || 'Username/Email atau Password tidak sesuai.', 'warning');
+showCoolToast('Login Gagal', (res && res.message) || 'Username/Email atau Password tidak sesuai.', 'error');
 }
 })
 .catch(err => {
@@ -12866,11 +12979,18 @@ btn.disabled = false;
 btn.innerHTML = `<span>Masuk ke Dashboard</span> <i class="fas fa-arrow-right"></i>`;
 
 if (res.status === 'success') {
-saveAdminAuthSession(res.user);
-applyAdminSessionToUI(res.user);
+const authToken = res.sessionToken || (res.data && res.data.sessionToken) || '';
+if (typeof setStoredAuthToken === 'function') {
+setStoredAuthToken(authToken);
+}
+saveAdminAuthSession(res.user || res.data || {});
+applyAdminSessionToUI(res.user || res.data || {});
 setAuthOverlayVisibility(true);
+if (typeof setAuthLockState === 'function') {
+setAuthLockState(true, res.user || res.data || {});
+}
 forceGoToDashboardHome();
-showCoolToast('Login Berhasil', `Selamat datang kembali, ${res.user.nama}!`, 'success');
+showCoolToast('Login Berhasil', `Selamat datang kembali, ${(res.user || res.data || {}).nama || 'Admin'}!`, 'success');
 } else {
 const msgLower = String(res.message || '').toLowerCase();
 if (msgLower.includes('belum ada akun') || msgLower.includes('tidak terdaftar') || msgLower.includes('tidak ditemukan')) {
