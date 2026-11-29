@@ -85,7 +85,7 @@
 }
         
         .brand-logo { display: flex; align-items: center; gap: 0.875rem; padding-bottom: 1rem; border-bottom: 1px solid var(--slate-800); }
-        .brand-icon { background: linear-gradient(to top right, var(--amber-400), var(--red-500), var(--red-600)); width: 2.75rem; height: 2.75rem; border-radius: 1rem; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 15px -3px rgba(153, 27, 27, 0.5); flex-shrink: 0; font-size: 1.25rem; color: white; }
+        .brand-icon { background: linear-gradient(to top right, var(--amber-400), var(--red-500), var(--red-600)); width: 2.75rem; height: 2.75rem; border-radius: 0rem; display: flex; align-items: center; justify-content: center; border: 0px solid rgba(255,255,255,0.2); box-shadow: 0 10px 15px -3px rgba(153, 27, 27, 0.5); flex-shrink: 0; font-size: 1.25rem; color: white; }
         .brand-text h1 { font-weight: 900; font-size: 1.125rem; letter-spacing: 0.05em; line-height: 1; color: white; }
         .brand-text .sub { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--blue-400); margin-top: 4px; text-transform: uppercase; }
         .brand-text .tag { font-size: 9px; font-weight: 500; color: var(--slate-400); margin-top: 3px; }
@@ -4050,8 +4050,8 @@ body:not(.riwayat-active) #riwayat-load-more-trigger,
 }
 
 .auth-logo-badge {
-    width: 3.2rem;
-    height: 3.2rem;
+    width: 4.2rem;
+    height: 4.2rem;
     margin: 0 auto 0.55rem;
     border-radius: 1.05rem;
     background: linear-gradient(135deg, #ef4444, #f97316);
@@ -4223,13 +4223,6 @@ body:not(.riwayat-active) #riwayat-load-more-trigger,
 
     .auth-brand-header {
         margin-bottom: 0.9rem;
-    }
-
-    .auth-logo-badge {
-        width: 2.9rem;
-        height: 2.9rem;
-        font-size: 1.2rem;
-        margin-bottom: 0.45rem;
     }
 
     .auth-tabs {
@@ -4890,3 +4883,624 @@ body:not(.riwayat-active) #riwayat-load-more-trigger,
     word-break: break-word;
 }
 
+@media (max-width: 768px) {
+    /* Beri ruang atas pada banner agar konten awal tidak tertutup navbar fixed */
+    #main-top-banner.top-banner {
+        padding-top: 3.75rem;
+    }
+
+    /* Awal di posisi paling atas: transparan dan tanpa bayangan */
+    .mobile-top-bar {
+        position: fixed;
+        top: 0;
+        color: white;
+        left: 0;
+        right: 0;
+        z-index: 9999 !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.625rem;
+        width: 100%;
+        margin: 0;
+        padding: 0.65rem 1rem;
+        background: transparent;
+        border-bottom: 1px solid transparent;
+        box-shadow: none;
+        transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, backdrop-filter 0.25s ease;
+    }
+
+    /* Saat halaman mulai di-scroll: beri background agar menyatu dengan header utama */
+    .mobile-top-bar.is-scrolled {
+        background: linear-gradient(135deg, #9a3412 0%, #c2410c 50%, #7c2d12 100%);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+    }
+}
+
+/* =========================================
+   ATUR HAK AKSES (MODAL, CARD & MULTI-ROLE)
+   ========================================= */
+.hak-akses-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1400000;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+}
+
+.hak-akses-modal-backdrop.show {
+    display: flex;
+    opacity: 1;
+}
+
+.hak-akses-modal-card {
+    width: 100%;
+    max-width: 48rem;
+    max-height: 88vh;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1.5rem;
+    border: 1px solid var(--slate-200);
+    box-shadow: 0 28px 65px -15px rgba(2, 6, 23, 0.55);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hak-akses-modal-backdrop.show .hak-akses-modal-card {
+    transform: translateY(0) scale(1);
+}
+
+.hak-akses-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #2563eb 100%);
+    color: #ffffff;
+    padding: 1.1rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.hak-akses-body {
+    padding: 1.15rem 1.35rem;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.akun-admin-card {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: 1.15rem;
+    padding: 0.95rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    animation: fadeInUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.akun-admin-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue-400);
+    box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.16);
+}
+
+.akun-admin-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.akun-admin-avatar {
+    width: 3.35rem;
+    height: 3.35rem;
+    border-radius: 0.95rem;
+    object-fit: cover;
+    border: 2px solid var(--blue-400);
+    background: var(--slate-100);
+    flex-shrink: 0;
+}
+
+.akun-admin-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    font-size: 0.72rem;
+    color: var(--slate-600);
+    margin-top: 0.3rem;
+}
+
+.akun-role-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+}
+
+.akun-role-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 800;
+    background: var(--blue-50);
+    color: var(--blue-800);
+    border: 1px solid var(--blue-100);
+}
+
+.btn-perbarui-akses {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 0.58rem 0.95rem;
+    border-radius: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 6px 14px -4px rgba(37, 99, 235, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-perbarui-akses:hover {
+    box-shadow: 0 10px 18px -4px rgba(79, 70, 229, 0.55);
+}
+
+/* Picker Multi-Role dari sheet Akses (kolom A) */
+.role-picker-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1450000;
+    background: rgba(2, 6, 23, 0.76);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.role-picker-backdrop.show {
+    display: flex;
+    opacity: 1;
+}
+
+.role-picker-card {
+    width: 100%;
+    max-width: 27rem;
+    max-height: 85vh;
+    background: #ffffff;
+    border-radius: 1.4rem;
+    border: 1px solid var(--slate-200);
+    box-shadow: 0 25px 50px -12px rgba(2, 6, 23, 0.6);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.94) translateY(12px);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.role-picker-backdrop.show .role-picker-card {
+    transform: scale(1) translateY(0);
+}
+
+.role-option-tile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 0.9rem;
+    border-radius: 0.85rem;
+    border: 1.5px solid var(--slate-200);
+    background: var(--slate-50);
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.role-option-tile:hover {
+    border-color: var(--blue-400);
+    background: var(--blue-50);
+    transform: translateX(3px);
+}
+
+.role-option-tile.is-selected {
+    border-color: #2563eb;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(79, 70, 229, 0.14));
+    box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.35);
+}
+
+.role-option-check {
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 0.45rem;
+    border: 2px solid var(--slate-300);
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.role-option-tile.is-selected .role-option-check {
+    background: #2563eb;
+    border-color: #2563eb;
+    transform: scale(1.06);
+}
+
+/* =========================================
+   PILIH TUGAS (SHEET: Akses & Fitur Menu)
+   ========================================= */
+.tugas-akses-card {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: 1.15rem;
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    animation: fadeInUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.tugas-akses-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--indigo-500);
+    box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.18);
+}
+
+.tugas-role-badge {
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: 0.9rem;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.45);
+}
+
+.tugas-menu-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+}
+
+.tugas-menu-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+}
+
+.fitur-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: 0.5rem;
+}
+
+/* =========================================================
+   POP-UP MODERN KATEGORI KEJADIAN & PRASARANA SATUAN
+   ========================================================= */
+.ref-popup-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1420000;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.26s ease;
+}
+
+.ref-popup-backdrop.show {
+    display: flex;
+    opacity: 1;
+}
+
+.ref-popup-dialog {
+    width: 100%;
+    max-width: 37rem;
+    max-height: 88vh;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 1.5rem;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    box-shadow: 0 30px 70px -15px rgba(2, 6, 23, 0.58);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(18px) scale(0.96);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ref-popup-backdrop.show .ref-popup-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.ref-popup-header {
+    padding: 1.1rem 1.35rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    position: relative;
+}
+
+.ref-popup-header--kategori {
+    background: linear-gradient(135deg, #7c2d12 0%, #ea580c 58%, #f97316 100%);
+}
+
+.ref-popup-header--prasarana {
+    background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 58%, #6366f1 100%);
+}
+
+.ref-popup-icon-box {
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.ref-popup-btn-circle {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ref-popup-btn-circle:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: rotate(12deg) scale(1.05);
+}
+
+.ref-popup-form-zone {
+    padding: 0.95rem 1.35rem;
+    background: #ffffff;
+    border-bottom: 1px solid var(--slate-200);
+}
+
+.ref-popup-submit-btn {
+    padding: 0 1.05rem;
+    min-height: 2.55rem;
+    border-radius: 0.8rem;
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.ref-popup-submit-btn--kategori {
+    background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+    box-shadow: 0 8px 18px -6px rgba(234, 88, 12, 0.55);
+}
+
+.ref-popup-submit-btn--prasarana {
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.55);
+}
+
+.ref-popup-submit-btn:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+}
+
+.ref-popup-body {
+    padding: 1rem 1.35rem 1.25rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Memperhalus tampilan item di dalam #list-master-kategori & #list-master-prasarana */
+.ref-popup-body .master-ref-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0;
+    max-height: none;
+}
+
+.ref-popup-body .master-ref-list>div,
+.ref-popup-body .master-ref-list>li {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: 0.95rem;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.035);
+    animation: fadeInUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ref-popup-body .master-ref-list>div:hover,
+.ref-popup-body .master-ref-list>li:hover {
+    transform: translateY(-2px);
+    border-color: var(--blue-300);
+    box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.12);
+}
+
+/* =========================================================
+   DETAIL POP-UP AKUN LOGIN (SHEET: Akun Admin)
+   ========================================================= */
+.profil-akun-hero {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: 1.15rem;
+    padding: 0.95rem 1rem;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    animation: fadeInUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.profil-akun-avatar-lg {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1rem;
+    object-fit: cover;
+    border: 2.5px solid var(--blue-500);
+    background: var(--slate-100);
+    flex-shrink: 0;
+}
+
+.profil-akun-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.profil-akun-info-item {
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: 0.9rem;
+    padding: 0.72rem 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    animation: fadeInUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.profil-akun-info-item:hover {
+    border-color: var(--blue-300);
+    transform: translateX(2px);
+}
+
+.profil-akun-info-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--slate-500);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.profil-akun-info-value {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--slate-900);
+    text-align: right;
+    word-break: break-word;
+}
+
+.btn-logout-akun-popup {
+    width: 100%;
+    padding: 0.72rem 1rem;
+    border-radius: 2rem;
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 8px 18px -6px rgba(220, 38, 38, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-logout-akun-popup:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px -6px rgba(185, 28, 28, 0.55);
+}
+
+/* Modal utama Kategori Kejadian & Prasarana & Satuan */
+#modal-popup-kategori,
+#modal-popup-prasarana {
+    z-index: 9990;
+}
+
+/* Sub-modal / Pop-up Form Edit */
+.sub-modal-backdrop {
+    z-index: 9995;
+}
+
+/* Saat form edit dibuka dari dalam pop-up Kategori atau Prasarana, naikkan ke paling depan */
+.sub-modal-backdrop.sub-modal-backdrop--elevated {
+    z-index: 100000 !important;
+}
+
+/* Kunci penuh layar login saat belum login / sudah logout */
+body.auth-locked {
+    overflow: hidden !important;
+}
+
+body.auth-locked #auth-screen-overlay {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483647 !important;
+}
+
+body.auth-locked .app-container,
+body.auth-locked .bottom-nav,
+body.auth-locked #modal-backdrop,
+body.auth-locked #sub-modal-backdrop {
+    display: none !important;
+}
