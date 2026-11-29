@@ -2382,6 +2382,7 @@ function setStoredAuthToken(token) {
 
 function handleUnauthorizedSessionResponse(res) {
     if (res && (res.status === 'unauthorized' || res.code === 401)) {
+        const hadToken = typeof getStoredAuthToken === 'function' ? Boolean(getStoredAuthToken()) : false;
         setStoredAuthToken('');
         if (typeof clearAdminAuthSession === 'function') {
             clearAdminAuthSession();
@@ -2389,7 +2390,7 @@ function handleUnauthorizedSessionResponse(res) {
         if (typeof setAuthLockState === 'function') {
             setAuthLockState(false);
         }
-        if (typeof showCoolToast === 'function') {
+        if (hadToken && typeof showCoolToast === 'function') {
             showCoolToast('Sesi Berakhir', res.message || 'Silakan login kembali.', 'warning');
         }
         return true;
@@ -2423,14 +2424,15 @@ function handleUnauthorizedSessionResponse(res) {
         }
         
         const method = (init && init.method ? init.method : 'GET').toUpperCase();
-        const token = getStoredAuthToken();
+        const token = typeof getStoredAuthToken === 'function' ? getStoredAuthToken() : '';
         let finalInput = input;
         const finalInit = { ...init };
         let skipUnauthorizedLock = false;
+        let actionName = '';
         
         if (method === 'GET') {
             const urlObj = new URL(rawUrl);
-            const actionName = urlObj.searchParams.get('action') || '';
+            actionName = urlObj.searchParams.get('action') || '';
             if (actionName === 'checkSessionToken') {
                 skipUnauthorizedLock = true;
             }
@@ -2441,7 +2443,7 @@ function handleUnauthorizedSessionResponse(res) {
         } else if (method === 'POST' && typeof finalInit.body === 'string') {
             try {
                 const parsedBody = JSON.parse(finalInit.body);
-                const actionName = parsedBody && parsedBody.action ? parsedBody.action : '';
+                actionName = parsedBody && parsedBody.action ? parsedBody.action : '';
                 if (publicPostActions.indexOf(actionName) !== -1) {
                     skipUnauthorizedLock = true;
                 }
@@ -2452,13 +2454,33 @@ function handleUnauthorizedSessionResponse(res) {
             } catch (_) {}
         }
         
+        const isPublicGet = method === 'GET' && actionName === 'checkSessionToken';
+        const isPublicPost = method === 'POST' && publicPostActions.indexOf(actionName) !== -1;
+        
+        if (!token && !isPublicGet && !isPublicPost) {
+            const unauthorizedPayload = {
+                status: 'unauthorized',
+                code: 401,
+                message: 'Sesi tidak ditemukan. Silakan login terlebih dahulu.'
+            };
+            if (!skipUnauthorizedLock && typeof handleUnauthorizedSessionResponse === 'function') {
+                handleUnauthorizedSessionResponse(unauthorizedPayload);
+            }
+            return new Response(JSON.stringify(unauthorizedPayload), {
+                status: 401,
+                headers: { 'Content-Type': 'application/json' }
+            });
+        }
+        
         const response = await originalFetch(finalInput, finalInit);
         
         if (!skipUnauthorizedLock) {
             try {
                 const cloned = response.clone();
                 const jsonRes = await cloned.json();
-                handleUnauthorizedSessionResponse(jsonRes);
+                if (typeof handleUnauthorizedSessionResponse === 'function') {
+                    handleUnauthorizedSessionResponse(jsonRes);
+                }
             } catch (_) {}
         }
         
