@@ -2294,22 +2294,24 @@ if ('scrollRestoration' in history) {
 }
    
 document.addEventListener("DOMContentLoaded", function() {
-            const mainScrollEl = document.getElementById('main-scroll-container');
-            if (mainScrollEl) mainScrollEl.scrollTop = 0;
-            window.scrollTo(0, 0);
-            document.documentElement.scrollTop = 0;
-            document.body.scrollTop = 0;
-            
-            if (!isAdminSessionAuthenticated()) {
-    setAuthLockState(false);
-} else {
-    setAuthLockState(true);
-}
-            
-            loadNotifikasiPengaduanData(true, false);
-            setInterval(function() {
-                loadNotifikasiPengaduanData(true, false);
-            }, 15000);
+    const mainScrollEl = document.getElementById('main-scroll-container');
+    if (mainScrollEl) mainScrollEl.scrollTop = 0;
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    
+    if (!isAdminSessionAuthenticated()) {
+        setAuthLockState(false);
+    } else {
+        setAuthLockState(true);
+        loadNotifikasiPengaduanData(true, false);
+    }
+    
+    setInterval(function() {
+        if (!isAdminSessionAuthenticated()) return;
+        loadNotifikasiPengaduanData(true, false);
+    }, 15000);
+});
 
             // --- 1. REAL-TIME WITA CLOCK ---
             function updateLiveTime() {
@@ -2357,7 +2359,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 data: { labels: ['Kebakaran', 'Penyelamatan', 'Evakuasi', 'Bencana Alam', 'Lainnya'], datasets: [{ data: [5, 4, 1, 1, 1], backgroundColor: ['#ef4444', '#10b981', '#f59e0b', '#22c55e', '#a855f7'], borderWidth: 0, hoverOffset: 4 }] },
                 options: { responsive: true, maintainAspectRatio: false, cutout: '76%', plugins: { legend: { display: false }, tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 10, bodyFont: { size: 11, family: 'Inter' } } } }
             });
-        });
         
 const AUTH_SESSION_TOKEN_KEY = 'satriaDamkarAdminSessionToken';
 
@@ -2424,15 +2425,14 @@ function handleUnauthorizedSessionResponse(res) {
         }
         
         const method = (init && init.method ? init.method : 'GET').toUpperCase();
-        const token = typeof getStoredAuthToken === 'function' ? getStoredAuthToken() : '';
+        const token = getStoredAuthToken();
         let finalInput = input;
         const finalInit = { ...init };
         let skipUnauthorizedLock = false;
-        let actionName = '';
         
         if (method === 'GET') {
             const urlObj = new URL(rawUrl);
-            actionName = urlObj.searchParams.get('action') || '';
+            const actionName = urlObj.searchParams.get('action') || '';
             if (actionName === 'checkSessionToken') {
                 skipUnauthorizedLock = true;
             }
@@ -2443,7 +2443,7 @@ function handleUnauthorizedSessionResponse(res) {
         } else if (method === 'POST' && typeof finalInit.body === 'string') {
             try {
                 const parsedBody = JSON.parse(finalInit.body);
-                actionName = parsedBody && parsedBody.action ? parsedBody.action : '';
+                const actionName = parsedBody && parsedBody.action ? parsedBody.action : '';
                 if (publicPostActions.indexOf(actionName) !== -1) {
                     skipUnauthorizedLock = true;
                 }
@@ -2454,33 +2454,13 @@ function handleUnauthorizedSessionResponse(res) {
             } catch (_) {}
         }
         
-        const isPublicGet = method === 'GET' && actionName === 'checkSessionToken';
-        const isPublicPost = method === 'POST' && publicPostActions.indexOf(actionName) !== -1;
-        
-        if (!token && !isPublicGet && !isPublicPost) {
-            const unauthorizedPayload = {
-                status: 'unauthorized',
-                code: 401,
-                message: 'Sesi tidak ditemukan. Silakan login terlebih dahulu.'
-            };
-            if (!skipUnauthorizedLock && typeof handleUnauthorizedSessionResponse === 'function') {
-                handleUnauthorizedSessionResponse(unauthorizedPayload);
-            }
-            return new Response(JSON.stringify(unauthorizedPayload), {
-                status: 401,
-                headers: { 'Content-Type': 'application/json' }
-            });
-        }
-        
         const response = await originalFetch(finalInput, finalInit);
         
         if (!skipUnauthorizedLock) {
             try {
                 const cloned = response.clone();
                 const jsonRes = await cloned.json();
-                if (typeof handleUnauthorizedSessionResponse === 'function') {
-                    handleUnauthorizedSessionResponse(jsonRes);
-                }
+                handleUnauthorizedSessionResponse(jsonRes);
             } catch (_) {}
         }
         
@@ -3731,7 +3711,7 @@ function openInventarisModal() {
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--slate-200);">
                 <div>
                     <h3 style="font-weight: 900; font-size: 1.125rem; color: var(--slate-900);">Daftar Seluruh Aset &amp; Perlengkapan</h3>
-                    <p style="font-size: 11px; color: var(--slate-500);">Data dimuat secara real-time dari sheet Master Inventaris 
+                    <p style="font-size: 11px; color: var(--slate-500);">Data dimuat secara real-time dari sheet Master Inventaris</p>
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
                     <div class="table-scroll-actions">
@@ -11838,6 +11818,11 @@ function checkAndPlaySirineOnNewNotifikasi(rows) {
 }
 
 function loadNotifikasiPengaduanData(silent = false, forceReload = false) {
+    const token = typeof getStoredAuthToken === 'function' ? getStoredAuthToken() : '';
+    const isLoggedIn = typeof isAdminSessionAuthenticated === 'function' ? isAdminSessionAuthenticated() : Boolean(token);
+    if (!token || !isLoggedIn) {
+        return Promise.resolve();
+    }
     const container = document.getElementById('notifikasi-cards-container');
     if (!container) return Promise.resolve();
     
