@@ -1901,7 +1901,7 @@
 <!-- MODAL SHARE BERITA & INFORMASI SATRIA MEDIA               -->
 <!-- ========================================================= -->
 <div id="modal-share-berita" onclick="closeShareBeritaModal()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px); z-index: 99999; align-items: center; justify-content: center; padding: 1rem;">
-    <div onclick="event.stopPropagation()" style="background: #ffffff; width: 100%; max-width: 25rem; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+    <div onclick="event.stopPropagation()" style="background: #ffffff; width: 100%; max-width: 26rem; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
         <!-- Header -->
         <div style="background: linear-gradient(135deg, #ec4899, #db2777); color: #ffffff; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between;">
             <div style="display: flex; align-items: center; gap: 0.625rem;">
@@ -1909,8 +1909,8 @@
                     <i class="fas fa-share-nodes"></i>
                 </div>
                 <div>
-                    <h3 style="font-size: 0.95rem; font-weight: 800; margin: 0;">Bagikan Berita &amp; Informasi</h3>
-                    <p style="font-size: 10px; color: rgba(255,255,255,0.85); margin: 2px 0 0;">Bagikan info berita lewat menu perangkat atau salin tautan</p>
+                    <h3 style="font-size: 0.95rem; font-weight: 800; margin: 0;">Bagikan Situs Berita</h3>
+                    <p style="font-size: 10px; color: rgba(255,255,255,0.88); margin: 2px 0 0;">Tautan membuka tampilan detail berita lengkap</p>
                 </div>
             </div>
             <button type="button" onclick="closeShareBeritaModal()" style="background: rgba(255,255,255,0.2); border: none; color: #ffffff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">
@@ -1922,20 +1922,21 @@
         <div style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;">
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.875rem; padding: 0.75rem 0.9rem;">
                 <div style="font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase;">Judul Berita</div>
-                <div id="share-berita-judul" style="font-size: 0.82rem; font-weight: 800; color: #0f172a; margin-top: 2px; line-height: 1.35;">-</div>
-                <div id="share-berita-url-preview" style="font-size: 11px; color: #db2777; margin-top: 4px; word-break: break-all;">-</div>
+                <div id="share-berita-judul" style="font-size: 0.85rem; font-weight: 800; color: #0f172a; margin-top: 2px; line-height: 1.35;">-</div>
+                <div id="share-berita-meta" style="font-size: 11px; color: #64748b; margin-top: 4px;">-</div>
+                <div id="share-berita-url-preview" style="font-size: 11px; color: #db2777; font-weight: 600; margin-top: 6px; word-break: break-all;">-</div>
             </div>
             
-            <!-- Tombol Utama Share Berita -->
+            <!-- Tombol Share ke Aplikasi / Menu Perangkat -->
             <button type="button" onclick="shareBeritaToPlatform()" class="tap-scale" style="width: 100%; padding: 0.85rem 1rem; border-radius: 0.875rem; border: none; background: linear-gradient(135deg, #ec4899, #db2777); color: #ffffff; font-weight: 800; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.55rem; box-shadow: 0 10px 20px -6px rgba(219, 39, 119, 0.45);">
                 <i class="fas fa-share-from-square" style="font-size: 1rem;"></i>
-                <span>Share Berita</span>
+                <span>Share Link Berita</span>
             </button>
             
-            <!-- Salin Tautan Cepat -->
+            <!-- Tombol Salin Link Situs Berita -->
             <button type="button" onclick="copyShareBeritaLink()" class="tap-scale" style="width: 100%; padding: 0.65rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; background: #ffffff; color: #334155; font-weight: 700; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
-                <i class="fas fa-copy"></i>
-                <span>Salin Tautan &amp; Teks Berita</span>
+                <i class="fas fa-link"></i>
+                <span>Salin Link &amp; Ringkasan Berita</span>
             </button>
         </div>
     </div>
@@ -9649,7 +9650,7 @@ function loadMediaBeritaData() {
     }
 
     // Ambil daftar kategori dari sheet "Jenis Berita" & data berita secara paralel
-    Promise.all([
+Promise.all([
         fetch(GAS_URL + '?action=getBerita').then(res => res.json()),
         fetch(GAS_URL + '?action=getJenisBerita').then(res => res.json())
     ])
@@ -9660,6 +9661,7 @@ function loadMediaBeritaData() {
         if (resBerita.status === 'success') {
             globalMediaData = resBerita.data || [];
             renderMediaCards(globalMediaData);
+            checkSharedBeritaQueryParam(); // <-- Tambahkan tepat di sini
         } else if (container) {
             container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; color:var(--red-600); padding: 2rem;">Gagal memuat berita: ${resBerita.message}</div>`;
         }
@@ -9731,6 +9733,44 @@ function renderMediaCards(dataList) {
 }
 
 let activeShareBeritaPayload = null;
+let hasHandledSharedBeritaParam = false;
+
+function getBeritaArticleUrl(rowIndex) {
+    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+    const url = new URL(baseUrl);
+    url.searchParams.set('berita', String(rowIndex));
+    return url.toString();
+}
+
+function extractBeritaDetailFields(row, rowIndex) {
+    const judul = String(row[0] || 'Berita Satria Media').trim();
+    const deskripsi = String(row[1] || '').trim() || 'Informasi resmi kegiatan dan layanan Satria.';
+    const tanggal = row[2] ? formatDateIndonesia(row[2]) : '-';
+    const lokasi = String(row[3] || '').trim();
+    const kategori = String(row[4] || 'Umum').trim();
+    const label = String(row[5] || '').trim();
+    const headline = String(row[6] || '').trim();
+    const pembuat = String(row[7] || 'Admin Satria Media').trim();
+    const rawFoto = String(row[8] || '').trim();
+    const fotoUrl = rawFoto ?
+        getDirectImageUrl(rawFoto).replace('PERSONEL', 'BERITA') :
+        'https://placehold.co/800x500/db2777/ffffff?text=Satria+Media';
+    const shareUrl = getBeritaArticleUrl(rowIndex);
+    
+    return {
+        rowIndex: Number(rowIndex),
+        judul,
+        deskripsi,
+        tanggal,
+        lokasi,
+        kategori,
+        label,
+        headline,
+        pembuat,
+        fotoUrl,
+        shareUrl
+    };
+}
 
 function openShareBeritaModal(rowIndex) {
     const list = Array.isArray(globalMediaData) ? globalMediaData : [];
@@ -9739,32 +9779,22 @@ function openShareBeritaModal(rowIndex) {
     
     if (!row) {
         if (typeof showToastNotification === 'function') {
-            showToastNotification('Data Tidak Ditemukan', 'Detail berita tidak tersedia untuk dibagikan.', 'warning');
+            showToastNotification('Data Tidak Ditemukan', 'Data berita tidak tersedia untuk dibagikan.', 'warning');
         }
         return;
     }
     
-    const judul = String(row[0] || 'Berita Satria Damkar').trim();
-    const tanggal = row[2] ? formatDateIndonesia(row[2]) : '';
-    const kategori = String(row[4] || 'Umum').trim();
-    const isi = String(row[3] || row[1] || row[5] || '').trim();
-    const rawFoto = String(row[8] || '').trim();
-    const fotoUrl = rawFoto ? getDirectImageUrl(rawFoto).replace('PERSONEL', 'BERITA') : window.location.href;
-    
-    activeShareBeritaPayload = {
-        judul,
-        tanggal,
-        kategori,
-        isi,
-        fotoUrl
-    };
+    const detail = extractBeritaDetailFields(row, rowIndex);
+    activeShareBeritaPayload = detail;
     
     const judulEl = document.getElementById('share-berita-judul');
+    const metaEl = document.getElementById('share-berita-meta');
     const urlEl = document.getElementById('share-berita-url-preview');
     const modalEl = document.getElementById('modal-share-berita');
     
-    if (judulEl) judulEl.textContent = judul;
-    if (urlEl) urlEl.textContent = fotoUrl;
+    if (judulEl) judulEl.textContent = detail.judul;
+    if (metaEl) metaEl.textContent = `${detail.kategori} • ${detail.tanggal} • Oleh: ${detail.pembuat}`;
+    if (urlEl) urlEl.textContent = detail.shareUrl;
     if (modalEl) modalEl.style.display = 'flex';
 }
 
@@ -9775,17 +9805,17 @@ function closeShareBeritaModal() {
 }
 
 function buildBeritaShareText(item) {
-    const headerLines = [`*${item.judul}*`];
-    if (item.kategori || item.tanggal) {
-        headerLines.push([item.kategori, item.tanggal].filter(Boolean).join(' • '));
-    }
-    if (item.isi) {
-        headerLines.push(item.isi.length > 220 ? item.isi.slice(0, 220) + '...' : item.isi);
-    }
-    if (item.fotoUrl) {
-        headerLines.push(item.fotoUrl);
-    }
-    return headerLines.join('\n');
+    const metaParts = [item.kategori, item.tanggal, item.lokasi, `Oleh: ${item.pembuat}`].filter(Boolean);
+    const ringkasan = item.deskripsi.length > 220 ? item.deskripsi.slice(0, 220) + '...' : item.deskripsi;
+    
+    return [
+        `*${item.judul}*`,
+        metaParts.join(' • '),
+        '',
+        ringkasan,
+        '',
+        `Baca detail lengkap: ${item.shareUrl}`
+    ].join('\n');
 }
 
 async function shareBeritaToPlatform() {
@@ -9798,10 +9828,10 @@ async function shareBeritaToPlatform() {
             await navigator.share({
                 title: activeShareBeritaPayload.judul,
                 text: shareText,
-                url: activeShareBeritaPayload.fotoUrl || window.location.href
+                url: activeShareBeritaPayload.shareUrl
             });
             if (typeof showToastNotification === 'function') {
-                showToastNotification('Berhasil Dibagikan', 'Berita siap dibagikan.', 'success');
+                showToastNotification('Berhasil Dibagikan', 'Link situs berita siap dibagikan.', 'success');
             }
             return;
         } catch (err) {
@@ -9830,12 +9860,41 @@ async function copyShareBeritaLink() {
         }
         
         if (typeof showToastNotification === 'function') {
-            showToastNotification('Tersalin', 'Info & tautan berita berhasil disalin.', 'success');
+            showToastNotification('Link Disalin', 'Link situs berita & ringkasan berhasil disalin.', 'success');
         }
     } catch (err) {
         if (typeof showToastNotification === 'function') {
-            showToastNotification('Gagal Menyalin', 'Tidak dapat menyalin teks ke clipboard.', 'warning');
+            showToastNotification('Gagal Menyalin', 'Tidak dapat menyalin link secara otomatis.', 'warning');
         }
+    }
+}
+
+// Otomatis membuka detail berita saat link ?berita=<rowIndex> dibuka
+function checkSharedBeritaQueryParam() {
+    if (hasHandledSharedBeritaParam) return;
+    if (!Array.isArray(globalMediaData) || globalMediaData.length === 0) return;
+    
+    const params = new URLSearchParams(window.location.search);
+    const beritaParam = params.get('berita');
+    if (!beritaParam) return;
+    
+    const rowIndex = Number(beritaParam);
+    const dataIdx = rowIndex - 2;
+    if (Number.isInteger(rowIndex) && dataIdx >= 0 && dataIdx < globalMediaData.length) {
+        hasHandledSharedBeritaParam = true;
+        
+        // Arahkan ke halaman / tab Satria Media bila tersedia fungsi navigasinya
+        if (typeof switchPage === 'function') {
+            switchPage('media');
+        } else if (typeof navigateTo === 'function') {
+            navigateTo('media');
+        }
+        
+        setTimeout(() => {
+            if (typeof openDetailMediaModal === 'function') {
+                openDetailMediaModal(rowIndex);
+            }
+        }, 150);
     }
 }
 
@@ -9865,15 +9924,15 @@ function filterMediaCards() {
 function openDetailMediaModal(rowIndex) {
     const row = globalMediaData[rowIndex - 2];
     if (!row) return;
-
+    
     const fotoUrl = getDirectImageUrl(row[8] || '').replace('PERSONEL', 'BERITA');
     const isHeadline = (row[6] || '').toString().trim().toLowerCase() === 'headline';
-
+    
     document.getElementById('sub-modal-title').textContent = "Detail Berita & Informasi";
     document.getElementById('sub-modal-subtitle').textContent = row[4] || 'Satria Media';
     document.getElementById('sub-modal-icon-bg').className = "modal-icon-bg grad-pink";
     document.getElementById('sub-modal-icon').className = "fas fa-newspaper";
-
+    
     document.getElementById('sub-modal-body').innerHTML = `
         <div id="media-detail-scroll" class="modal-body-scrollable" style="display: flex; flex-direction: column; gap: 1rem;">
             <div style="position: relative;">
@@ -9900,9 +9959,14 @@ function openDetailMediaModal(rowIndex) {
                 ${row[1] || '-'}
             </div>
 
-            <button type="button" onclick="closeSubModal()" class="tap-scale" style="width: 100%; padding: 0.75rem; border-radius: 0.875rem; font-weight: 700; font-size: 0.8125rem; background: var(--slate-200); color: var(--slate-700); border: none; cursor: pointer;">
-                Tutup
-            </button>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" onclick="closeSubModal(); openShareBeritaModal(${rowIndex});" class="tap-scale" style="flex: 1; padding: 0.75rem; border-radius: 0.875rem; font-weight: 700; font-size: 0.8125rem; background: linear-gradient(135deg, #ec4899, #db2777); color: #ffffff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                    <i class="fas fa-share-nodes"></i> Bagikan Berita
+                </button>
+                <button type="button" onclick="closeSubModal()" class="tap-scale" style="flex: 1; padding: 0.75rem; border-radius: 0.875rem; font-weight: 700; font-size: 0.8125rem; background: var(--slate-200); color: var(--slate-700); border: none; cursor: pointer;">
+                    Tutup
+                </button>
+            </div>
         </div>
     `;
     document.getElementById('sub-modal-backdrop').classList.add('show');
