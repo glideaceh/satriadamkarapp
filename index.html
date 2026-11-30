@@ -2184,6 +2184,26 @@ let currentLoggedInAdminDetail = null;
 let allowedMenuKeysSet = new Set();
 let isFullMenuAccess = false;
 
+let isUserTypingAuthForm = false;
+let authFormTypingTimeout = null;
+
+function markAuthFormActive() {
+    isUserTypingAuthForm = true;
+    clearTimeout(authFormTypingTimeout);
+    authFormTypingTimeout = setTimeout(() => {
+        const activeEl = document.activeElement;
+        const stillInAuth = activeEl && (
+            activeEl.closest('#auth-screen-overlay') ||
+            activeEl.closest('#forgot-password-modal') ||
+            activeEl.closest('#reset-otp-modal') ||
+            activeEl.closest('#otp-verification-modal')
+        );
+        if (!stillInAuth) {
+            isUserTypingAuthForm = false;
+        }
+    }, 20000);
+}
+
 let currentKategoriList = [];
 let currentSatuanList = [];
 let activeGroupCoordKey = null;
@@ -2300,6 +2320,22 @@ document.addEventListener("DOMContentLoaded", function() {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
     
+    // [Poin 2] Pasang listener pada container form autentikasi
+    const authContainers = [
+        '#auth-screen-overlay',
+        '#forgot-password-modal',
+        '#reset-otp-modal',
+        '#otp-verification-modal'
+    ];
+    
+    authContainers.forEach(selector => {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        ['focusin', 'input', 'keydown', 'click'].forEach(evtName => {
+            el.addEventListener(evtName, markAuthFormActive, true);
+        });
+    });
+    
     if (!isAdminSessionAuthenticated()) {
         setAuthLockState(false);
     } else {
@@ -2307,7 +2343,9 @@ document.addEventListener("DOMContentLoaded", function() {
         loadNotifikasiPengaduanData(true, false);
     }
     
+    // [Poin 3] Hentikan proses interval saat pengguna sedang mengisi form autentikasi
     setInterval(function() {
+        if (isUserTypingAuthForm) return;
         if (!isAdminSessionAuthenticated()) return;
         loadNotifikasiPengaduanData(true, false);
     }, 15000);
@@ -2385,13 +2423,13 @@ function handleUnauthorizedSessionResponse(res) {
     if (res && (res.status === 'unauthorized' || res.code === 401)) {
         const hadToken = typeof getStoredAuthToken === 'function' ? Boolean(getStoredAuthToken()) : false;
         setStoredAuthToken('');
-        if (typeof clearAdminAuthSession === 'function') {
+        if (!isUserTypingAuthForm && typeof clearAdminAuthSession === 'function') {
             clearAdminAuthSession();
         }
-        if (typeof setAuthLockState === 'function') {
+        if (!isUserTypingAuthForm && typeof setAuthLockState === 'function') {
             setAuthLockState(false);
         }
-        if (hadToken && typeof showCoolToast === 'function') {
+        if (hadToken && !isUserTypingAuthForm && typeof showCoolToast === 'function') {
             showCoolToast('Sesi Berakhir', res.message || 'Silakan login kembali.', 'warning');
         }
         return true;
