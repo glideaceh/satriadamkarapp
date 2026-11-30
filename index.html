@@ -9870,31 +9870,66 @@ async function copyShareBeritaLink() {
 }
 
 // Otomatis membuka detail berita saat link ?berita=<rowIndex> dibuka
+let sharedBeritaRetryTimer = null;
+
+function getSharedBeritaIdFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = params.get('berita');
+    if (fromQuery) return fromQuery;
+    
+    // Fallback jika parameter diletakkan setelah hash (#...berita=2)
+    const hashStr = window.location.hash || '';
+    const match = hashStr.match(/berita=(\d+)/i);
+    return match ? match[1] : null;
+}
+
+function openBeritaDetailFromSharedParam(rowIndex) {
+    if (typeof switchPage === 'function') {
+        switchPage('media');
+    } else if (typeof navigateTo === 'function') {
+        navigateTo('media');
+    }
+    
+    // Jika ada fungsi switch tab ke Berita & Informasi, panggil juga jika tersedia
+    if (typeof switchMediaTab === 'function') {
+        switchMediaTab('berita');
+    }
+    
+    setTimeout(() => {
+        if (typeof openDetailMediaModal === 'function') {
+            openDetailMediaModal(rowIndex);
+        }
+    }, 300);
+}
+
 function checkSharedBeritaQueryParam() {
     if (hasHandledSharedBeritaParam) return;
-    if (!Array.isArray(globalMediaData) || globalMediaData.length === 0) return;
     
-    const params = new URLSearchParams(window.location.search);
-    const beritaParam = params.get('berita');
+    const beritaParam = getSharedBeritaIdFromUrl();
     if (!beritaParam) return;
     
     const rowIndex = Number(beritaParam);
     const dataIdx = rowIndex - 2;
-    if (Number.isInteger(rowIndex) && dataIdx >= 0 && dataIdx < globalMediaData.length) {
-        hasHandledSharedBeritaParam = true;
-        
-        // Arahkan ke halaman / tab Satria Media bila tersedia fungsi navigasinya
-        if (typeof switchPage === 'function') {
-            switchPage('media');
-        } else if (typeof navigateTo === 'function') {
-            navigateTo('media');
+    
+    if (!Number.isInteger(rowIndex) || dataIdx < 0) return;
+    
+    // Jika data berita belum dimuat, panggil fungsi load berita bila tersedia
+    if (!Array.isArray(globalMediaData) || globalMediaData.length === 0) {
+        if (typeof loadMediaBerita === 'function') {
+            loadMediaBerita();
+        } else if (typeof fetchBeritaData === 'function') {
+            fetchBeritaData();
         }
-        
-        setTimeout(() => {
-            if (typeof openDetailMediaModal === 'function') {
-                openDetailMediaModal(rowIndex);
-            }
-        }, 150);
+        return;
+    }
+    
+    if (dataIdx < globalMediaData.length) {
+        hasHandledSharedBeritaParam = true;
+        if (sharedBeritaRetryTimer) {
+            clearTimeout(sharedBeritaRetryTimer);
+            sharedBeritaRetryTimer = null;
+        }
+        openBeritaDetailFromSharedParam(rowIndex);
     }
 }
 
