@@ -4337,7 +4337,7 @@ body:not(.riwayat-active) #riwayat-load-more-trigger,
     position: fixed;
     top: 1.15rem;
     right: 1.15rem;
-    z-index: 2000000;
+    z-index: 9999999999;
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
@@ -4599,7 +4599,7 @@ body:not(.riwayat-active) #riwayat-load-more-trigger,
 .reset-modal-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 1200000;
+    z-index: 9999999999;
     background: rgba(2, 6, 23, 0.78);
     backdrop-filter: blur(7px);
     -webkit-backdrop-filter: blur(7px);
@@ -5481,4 +5481,22 @@ body:not(.riwayat-active) #riwayat-load-more-trigger,
 /* Saat form edit dibuka dari dalam pop-up Kategori atau Prasarana, naikkan ke paling depan */
 .sub-modal-backdrop.sub-modal-backdrop--elevated {
     z-index: 100000 !important;
+}
+
+#sub-modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+#sub-modal-body::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 999px;
+}
+
+#sub-modal-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+}
+
+#sub-modal-body::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
 }
