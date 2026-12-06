@@ -2220,6 +2220,25 @@
     <!-- ========================================================= -->
     <script>
     
+    window.addEventListener('DOMContentLoaded', () => {
+    const beritaParam = getSharedBeritaIdFromUrl();
+    if (!beritaParam) return;
+    
+    // Coba langsung jika data sudah ada, atau tunggu data terisi dari fetch getBerita
+    checkSharedBeritaQueryParam();
+    
+    let attempts = 0;
+    sharedBeritaRetryTimer = setInterval(() => {
+        attempts += 1;
+        if (hasHandledSharedBeritaParam || attempts >= 30) {
+            clearInterval(sharedBeritaRetryTimer);
+            sharedBeritaRetryTimer = null;
+            return;
+        }
+        checkSharedBeritaQueryParam();
+    }, 300);
+});
+    
     // URL Web App Google Apps Script Anda
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbxh90VjKCuQb3fk-gHyHscm7TK3P9_CifGQtpDIWj9zj21GrFS8rGwp76TIKKDAmSJgxA/exec';
 
@@ -9732,13 +9751,31 @@ function renderMediaCards(dataList) {
     container.innerHTML = html;
 }
 
+const USER_BERITA_APP_URL = 'https://glideaceh.github.io/satriadamkar';
+
 let activeShareBeritaPayload = null;
 let hasHandledSharedBeritaParam = false;
+let sharedBeritaRetryTimer = null;
+
+// Mengonversi rowIndex spreadsheet (baris 2 = berita ke-1) menjadi nomor urut berita mulai dari 1
+function rowIndexToBeritaNumber(rowIndex) {
+    const num = Number(rowIndex);
+    if (!Number.isInteger(num) || num < 2) return 1;
+    return num - 1;
+}
+
+// Mengonversi nomor urut berita (mulai dari 1) menjadi index array dataList (0-based)
+function beritaNumberToArrayIndex(beritaNum) {
+    const num = Number(beritaNum);
+    if (!Number.isInteger(num) || num < 1) return -1;
+    return num - 1;
+}
 
 function getBeritaArticleUrl(rowIndex) {
-    const baseUrl = `${window.location.origin}${window.location.pathname}`;
-    const url = new URL(baseUrl);
-    url.searchParams.set('berita', String(rowIndex));
+    const cleanBase = String(USER_BERITA_APP_URL || '').trim() || `${window.location.origin}${window.location.pathname}`;
+    const url = new URL(cleanBase);
+    const beritaNomor = rowIndexToBeritaNumber(rowIndex);
+    url.searchParams.set('berita', String(beritaNomor));
     return url.toString();
 }
 
@@ -9759,6 +9796,7 @@ function extractBeritaDetailFields(row, rowIndex) {
     
     return {
         rowIndex: Number(rowIndex),
+        beritaNomor: rowIndexToBeritaNumber(rowIndex),
         judul,
         deskripsi,
         tanggal,
@@ -9869,15 +9907,11 @@ async function copyShareBeritaLink() {
     }
 }
 
-// Otomatis membuka detail berita saat link ?berita=<rowIndex> dibuka
-let sharedBeritaRetryTimer = null;
-
 function getSharedBeritaIdFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const fromQuery = params.get('berita');
     if (fromQuery) return fromQuery;
     
-    // Fallback jika parameter diletakkan setelah hash (#...berita=2)
     const hashStr = window.location.hash || '';
     const match = hashStr.match(/berita=(\d+)/i);
     return match ? match[1] : null;
@@ -9890,7 +9924,6 @@ function openBeritaDetailFromSharedParam(rowIndex) {
         navigateTo('media');
     }
     
-    // Jika ada fungsi switch tab ke Berita & Informasi, panggil juga jika tersedia
     if (typeof switchMediaTab === 'function') {
         switchMediaTab('berita');
     }
@@ -9908,12 +9941,10 @@ function checkSharedBeritaQueryParam() {
     const beritaParam = getSharedBeritaIdFromUrl();
     if (!beritaParam) return;
     
-    const rowIndex = Number(beritaParam);
-    const dataIdx = rowIndex - 2;
+    const beritaNomor = Number(beritaParam);
+    const dataIdx = beritaNumberToArrayIndex(beritaNomor);
+    if (dataIdx < 0) return;
     
-    if (!Number.isInteger(rowIndex) || dataIdx < 0) return;
-    
-    // Jika data berita belum dimuat, panggil fungsi load berita bila tersedia
     if (!Array.isArray(globalMediaData) || globalMediaData.length === 0) {
         if (typeof loadMediaBerita === 'function') {
             loadMediaBerita();
@@ -9929,6 +9960,8 @@ function checkSharedBeritaQueryParam() {
             clearTimeout(sharedBeritaRetryTimer);
             sharedBeritaRetryTimer = null;
         }
+        // Konversi kembali ke rowIndex spreadsheet (berita ke-1 = baris 2) untuk openDetailMediaModal
+        const rowIndex = dataIdx + 2;
         openBeritaDetailFromSharedParam(rowIndex);
     }
 }
@@ -10005,6 +10038,7 @@ function openDetailMediaModal(rowIndex) {
         </div>
     `;
     document.getElementById('sub-modal-backdrop').classList.add('show');
+document.getElementById('sub-modal-backdrop').style.zIndex = '99999999';
 }
 
 // Form Tambah Berita
