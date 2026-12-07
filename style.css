@@ -5500,3 +5500,1038 @@ body:not(.riwayat-active) #riwayat-load-more-trigger,
 #sub-modal-body::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
 }
+
+/* ======================================================== */
+/* PENGATURAN NOMOR DARURAT (MODERN, ANIMATED & SMOOTH)     */
+/* ======================================================== */
+@keyframes ndCardEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ndPulseDot {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.35);
+        opacity: 0.65;
+    }
+}
+
+.btn-pengaturan-nomor-darurat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 0.95rem 1.15rem;
+    border-radius: 1rem;
+    border: 1px solid #fecaca;
+    background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+    color: #0f172a;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: 0 8px 20px -10px rgba(220, 38, 38, 0.22);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.btn-pengaturan-nomor-darurat:hover {
+    transform: translateY(-2px);
+    border-color: #ef4444;
+    box-shadow: 0 14px 28px -10px rgba(220, 38, 38, 0.32);
+}
+
+.btn-pengaturan-nomor-darurat:active {
+    transform: scale(0.985);
+}
+
+.nd-btn-icon-box {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.8rem;
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px -4px rgba(220, 38, 38, 0.45);
+}
+
+.nd-panel-shell {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.35rem;
+    padding: 1.15rem;
+    margin-top: 1rem;
+    box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.14);
+    animation: ndCardEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nd-panel-shell.is-hidden {
+    display: none;
+}
+
+.nd-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.nd-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #047857;
+    background: #d1fae5;
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+}
+
+.nd-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #10b981;
+    animation: ndPulseDot 1.8s infinite ease-in-out;
+}
+
+.nd-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.1rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.08);
+}
+
+.nd-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.75rem;
+}
+
+.nd-input,
+.nd-select {
+    width: 100%;
+    padding: 0.68rem 0.85rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #0f172a;
+    background: #f8fafc;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.nd-input:focus,
+.nd-select:focus {
+    border-color: #dc2626;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.nd-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.85rem;
+}
+
+.nd-item-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #dc2626;
+    border-radius: 1.05rem;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.65rem;
+    box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.12);
+    opacity: 0;
+    animation: ndCardEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.24s ease,
+                border-color 0.24s ease;
+}
+
+.nd-item-card:hover {
+    transform: translateY(-3px);
+    border-color: #fca5a5;
+    border-left-color: #dc2626;
+    box-shadow: 0 14px 26px -10px rgba(220, 38, 38, 0.18);
+}
+
+.nd-phone-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px dashed #fca5a5;
+    padding: 0.35rem 0.68rem;
+    border-radius: 0.65rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nd-phone-pill:hover {
+    background: #dc2626;
+    border-style: solid;
+    color: #ffffff;
+}
+
+.nd-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.nd-icon-btn {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #334155;
+    border-radius: 0.6rem;
+    padding: 0.36rem 0.62rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: all 0.2s ease;
+}
+
+.nd-icon-btn:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+
+.nd-icon-btn.danger:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #dc2626;
+}
+
+/* ========================================================= */
+/* MODAL & KARTU PENGATURAN NOMOR DARURAT (MODERN & SMOOTH)  */
+/* ========================================================= */
+@keyframes ndBackdropFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes ndModalSpring {
+    0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ndCardStagger {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ndPulseBeacon {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    }
+    50% {
+        transform: scale(1.25);
+        box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+    }
+}
+
+.nd-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem;
+    animation: ndBackdropFade 0.25s ease forwards;
+}
+
+.nd-modal-backdrop.hidden {
+    display: none !important;
+}
+
+.nd-modal-dialog {
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    background: #f8fafc;
+    border-radius: 1.35rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    animation: ndModalSpring 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nd-modal-header {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #ea580c 100%);
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.nd-header-icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.nd-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #ecfdf5;
+    background: rgba(6, 78, 59, 0.45);
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    padding: 2px 8px;
+    border-radius: 9999px;
+}
+
+.nd-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #4ade80;
+    animation: ndPulseBeacon 1.8s infinite ease-in-out;
+}
+
+.nd-header-btn {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nd-header-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.nd-modal-body {
+    padding: 1.05rem 1.15rem 1.35rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.nd-form-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.05rem;
+    padding: 0.95rem;
+    box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.12);
+}
+
+.nd-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 0.65rem;
+}
+
+.nd-field-label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 4px;
+}
+
+.nd-field-input {
+    width: 100%;
+    padding: 0.58rem 0.75rem;
+    border-radius: 0.7rem;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.nd-field-input:focus {
+    border-color: #dc2626;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.nd-primary-btn {
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.56rem 1.05rem;
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 8px 18px -6px rgba(220, 38, 38, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nd-primary-btn:hover {
+    box-shadow: 0 12px 22px -6px rgba(220, 38, 38, 0.6);
+}
+
+.nd-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.nd-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nd-search-wrap i {
+    position: absolute;
+    left: 0.8rem;
+    color: #94a3b8;
+    font-size: 0.78rem;
+}
+
+.nd-search-wrap input {
+    width: 100%;
+    padding: 0.56rem 0.85rem 0.56rem 2.1rem;
+    border-radius: 0.8rem;
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nd-search-wrap input:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.nd-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+
+.nd-filter-pill {
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.34rem 0.75rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.nd-filter-pill.active,
+.nd-filter-pill:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+    box-shadow: 0 4px 10px -3px rgba(220, 38, 38, 0.4);
+}
+
+.nd-form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 0.7rem;
+}
+
+@keyframes ndRowSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   TABEL NOMOR DARURAT RESPONSIF (MODE WEB & MOBILE)
+   ========================================================= */
+.nd-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.15rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.14);
+}
+
+.nd-modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 100%;
+    text-align: left;
+}
+
+/* Mode Desktop / Web (>= 768px) */
+.nd-modern-table thead th {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    color: #334155;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.85rem 1rem;
+    border-bottom: 1.5px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.nd-modern-table tbody td {
+    padding: 0.8rem 1rem;
+    vertical-align: middle;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+}
+
+.nd-no-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.95rem;
+    height: 1.95rem;
+    padding: 0 0.5rem;
+    border-radius: 0.55rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #991b1b;
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    border: 1px solid #fca5a5;
+    box-shadow: 0 2px 6px -2px rgba(220, 38, 38, 0.25);
+}
+
+/* Mode Tablet & Mobile (< 768px) */
+@media (max-width: 767px) {
+    .nd-table-wrapper {
+        border-radius: 0.95rem;
+    }
+
+    .nd-modern-table thead th {
+        font-size: 0.64rem;
+        letter-spacing: 0.03em;
+        padding: 0.65rem 0.55rem;
+    }
+
+    .nd-modern-table tbody td {
+        font-size: 0.72rem;
+        padding: 0.6rem 0.55rem;
+    }
+
+    .nd-no-label {
+        min-width: 1.55rem;
+        height: 1.55rem;
+        padding: 0 0.35rem;
+        border-radius: 0.45rem;
+        font-size: 0.68rem;
+    }
+
+    .nd-cat-badge {
+        padding: 0.22rem 0.52rem;
+        font-size: 0.65rem;
+        gap: 0.22rem;
+    }
+
+    .nd-tel-badge {
+        padding: 0.28rem 0.5rem !important;
+        font-size: 0.68rem !important;
+        gap: 0.28rem !important;
+        max-width: 100%;
+    }
+
+    .nd-action-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.28rem;
+    }
+
+    .nd-act-btn {
+        justify-content: center;
+        padding: 0.34rem 0.52rem;
+        font-size: 0.66rem;
+        border-radius: 0.5rem;
+    }
+}
+
+/* Mode Layar Sangat Kecil / HP Sempit (< 420px) */
+@media (max-width: 419px) {
+    .nd-modern-table thead th,
+    .nd-modern-table tbody td {
+        padding: 0.5rem 0.4rem;
+        font-size: 0.68rem;
+    }
+
+    .nd-act-btn span {
+        display: none;
+    }
+
+    .nd-act-btn {
+        padding: 0.36rem 0.45rem;
+    }
+}
+
+.nd-cat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    white-space: nowrap;
+}
+
+.nd-cat-badge.cat-kebakaran {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.nd-cat-badge.cat-rescue {
+    background: #fff7ed;
+    color: #c2410c;
+    border-color: #fed7aa;
+}
+
+.nd-cat-badge.cat-medis {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+}
+
+.nd-cat-badge.cat-bencana {
+    background: #fefce8;
+    color: #a16207;
+    border-color: #fde047;
+}
+
+/* =========================================================
+   TOMBOL AKSI EDIT & HAPUS MODERN BERANIMASI SMOOTH
+   ========================================================= */
+.nd-action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.nd-act-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: 0.65rem;
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+    cursor: pointer;
+    overflow: hidden;
+    user-select: none;
+    transition:
+        transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.24s ease,
+        background 0.24s ease,
+        border-color 0.24s ease,
+        color 0.24s ease;
+}
+
+.nd-act-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+}
+
+.nd-act-btn:hover::before {
+    transform: translateX(120%);
+}
+
+.nd-act-btn i {
+    font-size: 0.72rem;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nd-act-btn:hover {
+    transform: translateY(-2px);
+}
+
+.nd-act-btn:active {
+    transform: translateY(0) scale(0.95);
+}
+
+/* Varian Tombol Edit (Biru Indigo Modern) */
+.nd-act-btn.edit {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+    box-shadow: 0 3px 10px -4px rgba(37, 99, 235, 0.35);
+}
+
+.nd-act-btn.edit:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: #1d4ed8;
+    box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.55);
+}
+
+.nd-act-btn.edit:hover i {
+    transform: rotate(-14deg) scale(1.12);
+}
+
+/* Varian Tombol Hapus (Merah Crimson Modern) */
+.nd-act-btn.delete {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    color: #dc2626;
+    border-color: #fecaca;
+    box-shadow: 0 3px 10px -4px rgba(220, 38, 38, 0.32);
+}
+
+.nd-act-btn.delete:hover {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    border-color: #dc2626;
+    box-shadow: 0 8px 18px -6px rgba(220, 38, 38, 0.55);
+}
+
+.nd-act-btn.delete:hover i {
+    transform: rotate(12deg) scale(1.14);
+}
+
+/* =========================================================
+   POP-UP KONFIRMASI HAPUS MODERN & BERANIMASI
+   ========================================================= */
+@keyframes ndOverlayFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes ndDialogPopIn {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.92);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.01);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ndTrashPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.32);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+    }
+}
+
+.nd-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: ndOverlayFadeIn 0.22s ease forwards;
+}
+
+.nd-confirm-overlay.hidden {
+    display: none !important;
+}
+
+.nd-confirm-dialog {
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 1.35rem;
+    padding: 1.5rem 1.4rem 1.35rem;
+    text-align: center;
+    box-shadow:
+        0 24px 48px -12px rgba(15, 23, 42, 0.28),
+        0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+    animation: ndDialogPopIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nd-confirm-icon-ring {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 0.85rem;
+    border-radius: 9999px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: ndTrashPulse 2s infinite;
+}
+
+.nd-confirm-icon-core {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 16px -4px rgba(220, 38, 38, 0.45);
+}
+
+.nd-confirm-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.nd-confirm-subtitle {
+    margin: 0 auto 0.95rem;
+    font-size: 0.77rem;
+    line-height: 1.48;
+    color: #64748b;
+}
+
+.nd-confirm-preview {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.9rem;
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 1.15rem;
+    text-align: left;
+    box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+}
+
+.nd-confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 0.6rem;
+}
+
+.nd-confirm-btn-cancel,
+.nd-confirm-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.62rem 0.9rem;
+    border-radius: 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s ease,
+        background 0.22s ease;
+}
+
+.nd-confirm-btn-cancel {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.nd-confirm-btn-cancel:hover {
+    background: #e2e8f0;
+    transform: translateY(-1px);
+}
+
+.nd-confirm-btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+    border: 1px solid #dc2626;
+    box-shadow: 0 8px 18px -6px rgba(220, 38, 38, 0.55);
+}
+
+.nd-confirm-btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px -6px rgba(185, 28, 28, 0.6);
+}
+
+.nd-confirm-btn-cancel:active,
+.nd-confirm-btn-danger:active {
+    transform: scale(0.96);
+}
+
+.nd-confirm-btn-danger:disabled,
+.nd-confirm-btn-cancel:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================================
+   TOMBOL BATAL EDIT MODERN & BERANIMASI SMOOTH
+   ========================================================= */
+.nd-cancel-edit-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.36rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: #92400e;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fcd34d;
+    box-shadow:
+        0 3px 10px -4px rgba(217, 119, 6, 0.35),
+        0 1px 2px rgba(255, 255, 255, 0.8) inset;
+    cursor: pointer;
+    overflow: hidden;
+    user-select: none;
+    transition:
+        transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.24s ease,
+        background 0.24s ease,
+        border-color 0.24s ease,
+        color 0.24s ease;
+}
+
+.nd-cancel-edit-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.65) 50%, transparent 80%);
+    transform: translateX(-130%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+}
+
+.nd-cancel-edit-btn:hover::before {
+    transform: translateX(130%);
+}
+
+.nd-cancel-edit-btn i {
+    font-size: 0.72rem;
+    color: #d97706;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.24s ease;
+}
+
+.nd-cancel-edit-btn:hover {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+    border-color: #d97706;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -6px rgba(217, 119, 6, 0.55);
+}
+
+.nd-cancel-edit-btn:hover i {
+    color: #ffffff;
+    transform: rotate(-135deg) scale(1.1);
+}
+
+.nd-cancel-edit-btn:active {
+    transform: translateY(0) scale(0.95);
+    box-shadow: 0 3px 8px -4px rgba(217, 119, 6, 0.45);
+}
+
+@media (max-width: 767px) {
+    .nd-cancel-edit-btn {
+        padding: 0.32rem 0.62rem;
+        font-size: 0.67rem;
+        gap: 0.3rem;
+    }
+}
