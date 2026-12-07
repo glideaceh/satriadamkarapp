@@ -1255,43 +1255,43 @@
             <h2 class="view-header-title" style="color: white; font-size: 1.125rem; font-weight: 900;">Pengaturan Aplikasi</h2>
             <p style="font-size: 10px; color: var(--orange-100); font-weight: 500;">Profil Administrator, Preferensi Sistem &amp; Master Data</p>
         </div>
-<button id="btn-refresh-pengaturan-profil" type="button" onclick="refreshPengaturanProfilBtn()" class="tap-scale" title="Muat Ulang Profil Admin" style="width: 2.25rem; height: 2.25rem; border-radius: 0.75rem; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white; display: flex; align-items: center; justify-content: center;">
-    <i class="fas fa-sync-alt"></i>
-</button>
+        <button id="btn-refresh-pengaturan-profil" type="button" onclick="refreshPengaturanProfilBtn()" class="tap-scale" title="Muat Ulang Profil Admin" style="width: 2.25rem; height: 2.25rem; border-radius: 0.75rem; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-sync-alt"></i>
+        </button>
     </div>
     
-   <!-- 1. CARD INFORMASI PROFIL (Sheet: Akun Admin -> Foto F, Nama C, Email B, Username A, No.HP D, Label G) -->
-<div id="pengaturan-profile-card" class="pengaturan-profile-card">
-    <div class="pengaturan-profile-top">
-        <div class="pengaturan-avatar-frame">
-            <img id="pengaturan-foto-img" src="https://placehold.co/120x120/1e3a8a/ffffff?text=AD" alt="Foto Profil Admin" class="pengaturan-avatar-img" onerror="this.onerror=null; this.src='https://placehold.co/120x120/1e3a8a/ffffff?text=AD';">
-        </div>
-        <div style="flex: 1; min-width: 0;">
-            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.35rem;">
-                <span id="pengaturan-label-badge" class="pengaturan-label-badge">
-                    <i class="fas fa-shield-alt"></i> <span id="pengaturan-label-text">Memuat Label...</span>
-                </span>
+    <!-- 1. CARD INFORMASI PROFIL (Sheet: Akun Admin -> Foto F, Nama C, Email B, Username A, No.HP D, Label G) -->
+    <div id="pengaturan-profile-card" class="pengaturan-profile-card">
+        <div class="pengaturan-profile-top">
+            <div class="pengaturan-avatar-frame">
+                <img id="pengaturan-foto-img" src="https://placehold.co/120x120/1e3a8a/ffffff?text=AD" alt="Foto Profil Admin" class="pengaturan-avatar-img" onerror="this.onerror=null; this.src='https://placehold.co/120x120/1e3a8a/ffffff?text=AD';">
             </div>
-            <h3 id="pengaturan-nama-text" style="font-size: 1.15rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.25;">Memuat Nama Admin...</h3>
-            <p id="pengaturan-username-sub" style="font-size: 0.75rem; color: #cbd5e1; margin-top: 3px; font-weight: 600;">@username</p>
+            <div style="flex: 1; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.35rem;">
+                    <span id="pengaturan-label-badge" class="pengaturan-label-badge">
+                        <i class="fas fa-shield-alt"></i> <span id="pengaturan-label-text">Memuat Label...</span>
+                    </span>
+                </div>
+                <h3 id="pengaturan-nama-text" style="font-size: 1.15rem; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.25;">Memuat Nama Admin...</h3>
+                <p id="pengaturan-username-sub" style="font-size: 0.75rem; color: #cbd5e1; margin-top: 3px; font-weight: 600;">@username</p>
+            </div>
+        </div>
+        
+        <div class="pengaturan-meta-grid">
+            <div class="pengaturan-meta-box">
+                <div class="pengaturan-meta-label"><i class="fas fa-at"></i> Username</div>
+                <div id="pengaturan-username-val" class="pengaturan-meta-val">-</div>
+            </div>
+            <div class="pengaturan-meta-box">
+                <div class="pengaturan-meta-label"><i class="fas fa-envelope"></i> Email</div>
+                <div id="pengaturan-email-val" class="pengaturan-meta-val">-</div>
+            </div>
+            <div class="pengaturan-meta-box">
+                <div class="pengaturan-meta-label"><i class="fas fa-phone-alt"></i> No. HP</div>
+                <div id="pengaturan-nohp-val" class="pengaturan-meta-val">-</div>
+            </div>
         </div>
     </div>
-    
-    <div class="pengaturan-meta-grid">
-        <div class="pengaturan-meta-box">
-            <div class="pengaturan-meta-label"><i class="fas fa-at"></i> Username</div>
-            <div id="pengaturan-username-val" class="pengaturan-meta-val">-</div>
-        </div>
-        <div class="pengaturan-meta-box">
-            <div class="pengaturan-meta-label"><i class="fas fa-envelope"></i> Email</div>
-            <div id="pengaturan-email-val" class="pengaturan-meta-val">-</div>
-        </div>
-        <div class="pengaturan-meta-box">
-            <div class="pengaturan-meta-label"><i class="fas fa-phone-alt"></i> No. HP</div>
-            <div id="pengaturan-nohp-val" class="pengaturan-meta-val">-</div>
-        </div>
-    </div>
-</div>
     
     <!-- 2. DAFTAR TOMBOL PENGATURAN UTAMA -->
     <div class="pengaturan-actions-grid animate-fade-in-up" style="animation-delay: 0.1s;">
@@ -1327,94 +1327,111 @@
         </div>
         
         <audio id="sirine-alarm-audio" preload="auto" playsinline>
-    <source src="https://res.cloudinary.com/comaduw0/video/upload/v1795284649/mixkit-sci-fi-ship-siren-alert-1653.wav" type="audio/wav">
-</audio>
-
-<!-- Tombol Atur Hak Akses (Sheet Akun Admin & Akses) -->
-<button type="button" data-menu-key="Atur Hak Akses" onclick="openAturHakAksesModal()" class="pengaturan-action-card tap-scale">
-    <div class="pengaturan-action-left">
-        <div class="pengaturan-action-icon grad-purple" style="color: #ffffff;">
-            <i class="fas fa-user-shield"></i>
-        </div>
-        <div>
-            <div class="pengaturan-action-title">Atur Hak Akses</div>
-            <div class="pengaturan-action-desc">Kelola daftar akun admin &amp; multi-role akses aplikasi</div>
-        </div>
-    </div>
-    <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
-</button>
+            <source src="https://res.cloudinary.com/comaduw0/video/upload/v1795284649/mixkit-sci-fi-ship-siren-alert-1653.wav" type="audio/wav">
+        </audio>
         
-<!-- Tombol Pilih Tugas (Sheet Akses & Fitur Menu) -->
-<button type="button" data-menu-key="Pilih Tugas" onclick="openPilihTugasModal()" class="pengaturan-action-card tap-scale">
-    <div class="pengaturan-action-left">
-        <div class="pengaturan-action-icon grad-orange" style="color: #ffffff;">
-            <i class="fas fa-tasks"></i>
-        </div>
-        <div>
-            <div class="pengaturan-action-title">Pilih Tugas</div>
-            <div class="pengaturan-action-desc">Atur daftar Role &amp; pemetaan Fitur Menu akses</div>
-        </div>
-    </div>
-    <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
-</button>
+        <!-- Tombol Atur Hak Akses (Sheet Akun Admin & Akses) -->
+        <button type="button" data-menu-key="Atur Hak Akses" onclick="openAturHakAksesModal()" class="pengaturan-action-card tap-scale">
+            <div class="pengaturan-action-left">
+                <div class="pengaturan-action-icon grad-purple" style="color: #ffffff;">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div>
+                    <div class="pengaturan-action-title">Atur Hak Akses</div>
+                    <div class="pengaturan-action-desc">Kelola daftar akun admin &amp; multi-role akses aplikasi</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
+        </button>
         
-<!-- Tombol Pop-up Kategori Kejadian -->
-<button type="button" data-menu-key="Kategori Kejadian" onclick="openKategoriPopupModal()" class="pengaturan-action-card tap-scale">
-    <div class="pengaturan-action-left">
-        <div class="pengaturan-action-icon grad-red" style="color: #ffffff;">
-            <i class="fas fa-tags"></i>
-        </div>
-        <div>
-            <div class="pengaturan-action-title">Kategori Kejadian</div>
-            <div class="pengaturan-action-desc">Kelola daftar kategori kejadian laporan warga</div>
-        </div>
-    </div>
-    <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
-</button>
-
-<!-- Tombol Pop-up Prasarana & Satuan -->
-<button type="button" data-menu-key="Prasarana & Satuan" onclick="openPrasaranaPopupModal()" class="pengaturan-action-card tap-scale">
-    <div class="pengaturan-action-left">
-        <div class="pengaturan-action-icon grad-indigo" style="color: #ffffff;">
-            <i class="fas fa-toolbox"></i>
-        </div>
-        <div>
-            <div class="pengaturan-action-title">Prasarana &amp; Satuan</div>
-            <div class="pengaturan-action-desc">Kelola data prasarana dan satuan inventaris sarpras</div>
-        </div>
-    </div>
-    <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
-</button>
-
-<!-- Tombol Cetak Rekap Data (Sheet Rekap Data) -->
-<button type="button" id="btn-cetak-rekap-data" data-menu-key="Cetak Rekap Data" onclick="cetakRekapDataSheet()" class="pengaturan-action-card tap-scale">
-    <div class="pengaturan-action-left">
-        <div class="pengaturan-action-icon grad-emerald" style="color: #ffffff;">
-            <i class="fas fa-print"></i>
-        </div>
-        <div>
-            <div class="pengaturan-action-title">Cetak Rekap Data</div>
-            <div class="pengaturan-action-desc">Unduh &amp; cetak laporan dari sheet Rekap Data</div>
-        </div>
-    </div>
-    <i class="fas fa-file-export" style="color: var(--emerald-600); font-size: 0.95rem;"></i>
-</button>
-
+        <!-- Tombol Pilih Tugas (Sheet Akses & Fitur Menu) -->
+        <button type="button" data-menu-key="Pilih Tugas" onclick="openPilihTugasModal()" class="pengaturan-action-card tap-scale">
+            <div class="pengaturan-action-left">
+                <div class="pengaturan-action-icon grad-orange" style="color: #ffffff;">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div>
+                    <div class="pengaturan-action-title">Pilih Tugas</div>
+                    <div class="pengaturan-action-desc">Atur daftar Role &amp; pemetaan Fitur Menu akses</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
+        </button>
+        
+        <!-- Tombol Pop-up Kategori Kejadian -->
+        <button type="button" data-menu-key="Kategori Kejadian" onclick="openKategoriPopupModal()" class="pengaturan-action-card tap-scale">
+            <div class="pengaturan-action-left">
+                <div class="pengaturan-action-icon grad-red" style="color: #ffffff;">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <div>
+                    <div class="pengaturan-action-title">Kategori Kejadian</div>
+                    <div class="pengaturan-action-desc">Kelola daftar kategori kejadian laporan warga</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
+        </button>
+        
+        <!-- Tombol Pop-up Prasarana & Satuan -->
+        <button type="button" data-menu-key="Prasarana & Satuan" onclick="openPrasaranaPopupModal()" class="pengaturan-action-card tap-scale">
+            <div class="pengaturan-action-left">
+                <div class="pengaturan-action-icon grad-indigo" style="color: #ffffff;">
+                    <i class="fas fa-toolbox"></i>
+                </div>
+                <div>
+                    <div class="pengaturan-action-title">Prasarana &amp; Satuan</div>
+                    <div class="pengaturan-action-desc">Kelola data prasarana dan satuan inventaris sarpras</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
+        </button>
+        
+        <!-- Tombol Pop-up Pengaturan Nomor Darurat (Sheet Nomor Darurat) -->
+        <button type="button" data-menu-key="Nomor Darurat" onclick="openNomorDaruratPopupModal()" class="pengaturan-action-card tap-scale">
+            <div class="pengaturan-action-left">
+                <div class="pengaturan-action-icon grad-red" style="color: #ffffff;">
+                    <i class="fas fa-phone-volume"></i>
+                </div>
+                <div>
+                    <div class="pengaturan-action-title" style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                        <span>Pengaturan Nomor Darurat</span>
+                        <span id="nd-pengaturan-count-badge" style="font-size:10px; font-weight:800; background:#fee2e2; color:#b91c1c; padding:1px 7px; border-radius:9999px;">0</span>
+                    </div>
+                    <div class="pengaturan-action-desc">Kelola kontak darurat realtime dari sheet Nomor Darurat</div>
+                </div>
+            </div>
+            <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
+        </button>
+        
+        <!-- Tombol Cetak Rekap Data (Sheet Rekap Data) -->
+        <button type="button" id="btn-cetak-rekap-data" data-menu-key="Cetak Rekap Data" onclick="cetakRekapDataSheet()" class="pengaturan-action-card tap-scale">
+            <div class="pengaturan-action-left">
+                <div class="pengaturan-action-icon grad-emerald" style="color: #ffffff;">
+                    <i class="fas fa-print"></i>
+                </div>
+                <div>
+                    <div class="pengaturan-action-title">Cetak Rekap Data</div>
+                    <div class="pengaturan-action-desc">Unduh &amp; cetak laporan dari sheet Rekap Data</div>
+                </div>
+            </div>
+            <i class="fas fa-file-export" style="color: var(--emerald-600); font-size: 0.95rem;"></i>
+        </button>
+        
         <!-- Tombol Log Out -->
-<button type="button" onclick="logoutAdminSession()" class="pengaturan-action-card tap-scale" style="border-color: #fecaca;">
-    <div class="pengaturan-action-left">
-        <div class="pengaturan-action-icon" style="background: var(--red-50); color: var(--red-600);">
-            <i class="fas fa-right-from-bracket"></i>
-        </div>
-        <div>
-            <div class="pengaturan-action-title" style="color: var(--red-600);">Keluar Sesi Administrator</div>
-            <div class="pengaturan-action-desc">Keluar dari sesi administrator aplikasi</div>
-        </div>
+        <button type="button" onclick="logoutAdminSession()" class="pengaturan-action-card tap-scale" style="border-color: #fecaca;">
+            <div class="pengaturan-action-left">
+                <div class="pengaturan-action-icon" style="background: var(--red-50); color: var(--red-600);">
+                    <i class="fas fa-right-from-bracket"></i>
+                </div>
+                <div>
+                    <div class="pengaturan-action-title" style="color: var(--red-600);">Keluar Sesi Administrator</div>
+                    <div class="pengaturan-action-desc">Keluar dari sesi administrator aplikasi</div>
+                </div>
+            </div>
+            <i class="fas fa-arrow-right-from-bracket" style="color: var(--red-500); font-size: 0.85rem;"></i>
+        </button>
     </div>
-    <i class="fas fa-arrow-right-from-bracket" style="color: var(--red-500); font-size: 0.85rem;"></i>
-</button>
-
-    </div>
+</div>
     
     <!-- ========================================================= -->
 <!-- POP-UP MODERN KATEGORI KEJADIAN                           -->
@@ -2175,6 +2192,131 @@
 </div>
 
 <!-- ========================================================= -->
+<!-- MODAL POP-UP PENGATURAN NOMOR DARURAT (REALTIME SHEET)    -->
+<!-- ========================================================= -->
+<div id="nomorDaruratPopupModal" class="nd-modal-backdrop hidden" onclick="if(event.target===this) closeNomorDaruratPopupModal()">
+    <div class="nd-modal-dialog">
+        <!-- Header Gradient Modern -->
+        <div class="nd-modal-header">
+            <div style="display:flex; align-items:center; gap:0.75rem; min-width:0;">
+                <div class="nd-header-icon">
+                    <i class="fas fa-phone-volume"></i>
+                </div>
+                <div style="min-width:0;">
+                    <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                        <h3 style="margin:0; font-size:1rem; font-weight:900; color:#ffffff;">Pengaturan Nomor Darurat</h3>
+                        <span class="nd-live-pill">
+                            <span class="nd-live-dot"></span> REALTIME
+                        </span>
+                    </div>
+                    <p style="margin:2px 0 0; font-size:11px; color:#fecaca; font-weight:500;">Sinkron langsung dengan Google Sheet &ldquo;Nomor Darurat&rdquo;</p>
+                </div>
+            </div>
+            
+            <div style="display:flex; align-items:center; gap:0.4rem;">
+                <button type="button" onclick="loadNomorDaruratRealtime(true)" class="nd-header-btn tap-scale" title="Sinkronisasi Ulang">
+                    <i id="nd-refresh-icon" class="fas fa-sync-alt"></i>
+                </button>
+                <button type="button" onclick="closeNomorDaruratPopupModal()" class="nd-header-btn tap-scale" title="Tutup">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Body Scrollable -->
+        <div class="nd-modal-body">
+<!-- Form Tambah / Edit (Tanpa Input Nomor Urut, Kategori Format Pilihan) -->
+<form id="nomorDaruratForm" onsubmit="handleSaveNomorDarurat(event)" class="nd-form-box">
+    <input type="hidden" id="ndEditRowIndex" value="">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem;">
+        <span id="ndFormModeTitle" style="font-size:0.78rem; font-weight:800; color:#0f172a;">
+            <i class="fas fa-plus-circle" style="color:#dc2626; margin-right:4px;"></i> Tambah Nomor Darurat
+        </span>
+        <button type="button" id="ndCancelEditBtn" onclick="resetNomorDaruratForm()" class="nd-cancel-edit-btn" style="display:none;" title="Batalkan mode edit dan kembali ke tambah data">
+    <i class="fas fa-rotate-left"></i>
+    <span>Batal Edit</span>
+</button>
+    </div>
+    
+    <div class="nd-form-grid-3">
+        <div>
+            <label class="nd-field-label">Telpon (Kolom A)</label>
+            <input type="text" id="ndTelpon" class="nd-field-input" placeholder="cth: 113 / 021-xxxxxxx">
+        </div>
+        <div>
+            <label class="nd-field-label">No. WhatsApp (Kolom B)</label>
+            <input type="text" id="ndWhatsapp" class="nd-field-input" placeholder="cth: 0812xxxxxxxx">
+        </div>
+        <div>
+            <label class="nd-field-label">Kategori (Kolom C)</label>
+            <select id="ndKategori" class="nd-field-input nd-select-input" required>
+                <option value="" disabled selected>-- Pilih Kategori --</option>
+                <option value="Kebakaran">Kebakaran</option>
+                <option value="Rescue">Rescue</option>
+                <option value="Medis">Medis</option>
+                <option value="Bencana">Bencana</option>
+                <option value="Umum">Umum</option>
+            </select>
+        </div>
+    </div>
+    
+    <div style="display:flex; justify-content:flex-end; margin-top:0.75rem;">
+        <button type="submit" id="ndSubmitBtn" class="nd-primary-btn tap-scale">
+            <i class="fas fa-save"></i>
+            <span id="ndSubmitBtnText">Simpan Nomor Darurat</span>
+        </button>
+    </div>
+</form>
+
+<!-- Bar Pencarian & Filter Kategori -->
+<div class="nd-toolbar">
+    <div class="nd-search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" id="ndSearchInput" oninput="renderNomorDaruratList()" placeholder="Cari telpon, nomor WhatsApp, atau kategori...">
+    </div>
+    <div class="nd-filter-pills" id="ndCategoryFilterBar">
+        <button type="button" class="nd-filter-pill active" data-cat="SEMUA" onclick="setNomorDaruratFilter('SEMUA', this)">Semua</button>
+        <button type="button" class="nd-filter-pill" data-cat="Kebakaran" onclick="setNomorDaruratFilter('Kebakaran', this)">Kebakaran</button>
+        <button type="button" class="nd-filter-pill" data-cat="Rescue" onclick="setNomorDaruratFilter('Rescue', this)">Rescue</button>
+        <button type="button" class="nd-filter-pill" data-cat="Medis" onclick="setNomorDaruratFilter('Medis', this)">Medis</button>
+        <button type="button" class="nd-filter-pill" data-cat="Bencana" onclick="setNomorDaruratFilter('Bencana', this)">Bencana</button>
+        <button type="button" class="nd-filter-pill" data-cat="Umum" onclick="setNomorDaruratFilter('Umum', this)">Umum</button>
+    </div>
+</div>
+
+<!-- List Tabel Modern Beranimasi -->
+<div id="nomorDaruratListContainer" class="nd-table-shell"></div>
+
+<!-- Pop-up Konfirmasi Hapus Nomor Darurat (Modern & Beranimasi) -->
+<div id="ndDeleteConfirmModal" class="nd-confirm-overlay hidden" onclick="if(event.target === this) closeDeleteNomorDaruratModal()">
+    <div class="nd-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="ndConfirmTitle">
+        <div class="nd-confirm-icon-ring">
+            <div class="nd-confirm-icon-core">
+                <i class="fas fa-trash-can"></i>
+            </div>
+        </div>
+        
+        <h4 id="ndConfirmTitle" class="nd-confirm-title">Hapus Nomor Darurat?</h4>
+        <p class="nd-confirm-subtitle">
+            Data berikut akan dihapus secara permanen dari sheet <strong>Nomor Darurat</strong> dan tidak dapat dikembalikan:
+        </p>
+        
+        <div id="ndDeletePreviewBox" class="nd-confirm-preview"></div>
+        
+        <div class="nd-confirm-actions">
+            <button type="button" id="ndConfirmCancelBtn" onclick="closeDeleteNomorDaruratModal()" class="nd-confirm-btn-cancel">
+                <i class="fas fa-xmark"></i>
+                <span>Batal</span>
+            </button>
+            <button type="button" id="ndConfirmProceedBtn" onclick="confirmExecuteDeleteNomorDarurat()" class="nd-confirm-btn-danger">
+                <i class="fas fa-trash-alt"></i>
+                <span>Ya, Hapus Data</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================= -->
 <!-- POP-UP MODAL PRASARANA & SATUAN (MEMAKAI CARD YANG SUDAH ADA)-->
 <!-- ========================================================= -->
 <div id="modal-popup-prasarana" class="hak-akses-modal-backdrop" onclick="closePrasaranaPopupModal()">
@@ -2377,14 +2519,14 @@ if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
 }
    
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", async function() {
     const mainScrollEl = document.getElementById('main-scroll-container');
     if (mainScrollEl) mainScrollEl.scrollTop = 0;
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
     
-    // [Poin 2] Pasang listener pada container form autentikasi
+    // Pasang listener pada container form autentikasi
     const authContainers = [
         '#auth-screen-overlay',
         '#forgot-password-modal',
@@ -2400,14 +2542,25 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
     
-    if (!isAdminSessionAuthenticated()) {
-        setAuthLockState(false);
-    } else {
-        setAuthLockState(true);
-        loadNotifikasiPengaduanData(true, false);
-    }
+   if (!isAdminSessionAuthenticated()) {
+    hideAppPreloader();
+    setAuthLockState(false);
+} else {
+    setAuthLockState(true);
+    showAppPreloader('Memuat informasi akun, pengaturan aplikasi, & notifikasi...');
+    await preloadInitialAppData();
+    hideAppPreloader();
     
-    // [Poin 3] Hentikan proses interval saat pengguna sedang mengisi form autentikasi
+    // Jika tab tersimpan adalah 'beranda', arahkan ke tab non-beranda (misal 'notifikasi')
+    const savedTab = localStorage.getItem('activeDamkarTab');
+    const initialTab = (!savedTab || savedTab === 'beranda') ? 'notifikasi' : savedTab;
+    if (typeof switchTab === 'function') {
+        switchTab(initialTab);
+    }
+    await syncNotifikasiPengaduanImmediately();
+}
+    
+    // Hentikan proses interval saat pengguna sedang mengisi form autentikasi
     setInterval(function() {
         if (isUserTypingAuthForm) return;
         if (!isAdminSessionAuthenticated()) return;
@@ -2483,19 +2636,287 @@ function setStoredAuthToken(token) {
     }
 }
 
-function handleUnauthorizedSessionResponse(res) {
-    if (res && (res.status === 'unauthorized' || res.code === 401)) {
-        const hadToken = typeof getStoredAuthToken === 'function' ? Boolean(getStoredAuthToken()) : false;
-        setStoredAuthToken('');
-        if (!isUserTypingAuthForm && typeof clearAdminAuthSession === 'function') {
+// =========================================================
+// PRELOADER PROFESIONAL & PRELOAD DATA AWAL
+// =========================================================
+let isInitialDataPreloading = false;
+let hasCompletedInitialPreload = false;
+
+function ensureAppPreloaderElement() {
+    if (document.getElementById('app-preloader-overlay')) return;
+    
+    const styleEl = document.createElement('style');
+    styleEl.id = 'app-preloader-styles';
+    styleEl.textContent = `
+        #app-preloader-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.97));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #ffffff;
+            opacity: 0;
+            transition: opacity 0.28s ease;
+        }
+        #app-preloader-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+        .app-preloader-card {
+            width: min(92vw, 360px);
+            padding: 1.75rem 1.5rem;
+            border-radius: 1.5rem;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+        }
+        .app-preloader-ring-wrap {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .app-preloader-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 3px solid rgba(59, 130, 246, 0.2);
+            border-top-color: #3b82f6;
+            border-right-color: #10b981;
+            animation: appPreloaderSpin 0.9s linear infinite;
+        }
+        .app-preloader-core {
+            width: 42px;
+            height: 42px;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+        }
+        .app-preloader-bar-track {
+            width: 100%;
+            height: 5px;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.18);
+            overflow: hidden;
+        }
+        .app-preloader-bar-fill {
+            width: 45%;
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #3b82f6, #10b981, #3b82f6);
+            background-size: 200% 100%;
+            animation: appPreloaderBar 1.2s ease-in-out infinite;
+        }
+        @keyframes appPreloaderSpin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes appPreloaderBar {
+            0% { transform: translateX(-80%); background-position: 0% 50%; }
+            50% { transform: translateX(65%); background-position: 100% 50%; }
+            100% { transform: translateX(210%); background-position: 0% 50%; }
+        }
+    `;
+    document.head.appendChild(styleEl);
+    
+    const overlay = document.createElement('div');
+    overlay.id = 'app-preloader-overlay';
+    overlay.innerHTML = `
+        <div class="app-preloader-card">
+            <div class="app-preloader-ring-wrap">
+                <div class="app-preloader-ring"></div>
+                <div class="app-preloader-core"><i class="fas fa-shield-halved"></i></div>
+            </div>
+            <div>
+                <div style="font-size: 0.95rem; font-weight: 800; letter-spacing: -0.01em;">Menyiapkan Sistem</div>
+                <div id="app-preloader-status-text" style="font-size: 0.75rem; color: #cbd5e1; margin-top: 4px;">
+                    Memuat informasi akun, pengaturan aplikasi, &amp; notifikasi...
+                </div>
+            </div>
+            <div class="app-preloader-bar-track">
+                <div class="app-preloader-bar-fill"></div>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+}
+
+function showAppPreloader(statusText = 'Memuat informasi akun, pengaturan aplikasi, & notifikasi...') {
+    ensureAppPreloaderElement();
+    const overlay = document.getElementById('app-preloader-overlay');
+    const statusEl = document.getElementById('app-preloader-status-text');
+    if (statusEl && statusText) statusEl.textContent = statusText;
+    if (overlay) {
+        overlay.classList.add('show');
+    }
+    // Sembunyikan beranda sementara saat preload agar tidak muncul duluan
+    const berandaView = document.getElementById('view-beranda');
+    const topBanner = document.getElementById('main-top-banner');
+    if (berandaView) berandaView.classList.add('hidden');
+    if (topBanner) topBanner.classList.add('hidden');
+}
+
+function hideAppPreloader() {
+    const overlay = document.getElementById('app-preloader-overlay');
+    if (!overlay) return;
+    overlay.classList.remove('show');
+    setTimeout(() => {
+        if (!overlay.classList.contains('show')) {
+            overlay.style.display = 'none';
+        }
+    }, 280);
+}
+
+function updateAppPreloaderStatus(statusText) {
+    const statusEl = document.getElementById('app-preloader-status-text');
+    if (statusEl && statusText) statusEl.textContent = statusText;
+}
+
+async function preloadInitialAppData() {
+    if (isInitialDataPreloading) return;
+    isInitialDataPreloading = true;
+    
+    const safeRun = async (label, fn) => {
+        if (typeof fn !== 'function') return;
+        updateAppPreloaderStatus(`Memuat ${label}...`);
+        try {
+            await fn();
+        } catch (err) {
+            console.warn(`Gagal preload ${label}:`, err);
+        }
+    };
+    
+    try {
+        // 1. Prioritas utama: Notifikasi (badge + data), Pengaturan Aplikasi & Informasi Akun
+        await Promise.allSettled([
+            safeRun('notifikasi pengaduan', () => syncNotifikasiPengaduanImmediately()),
+            safeRun('pengaturan aplikasi', () => initPengaturanPage()),
+            safeRun('informasi akun', async () => {
+                if (typeof loadProfilAdminData === 'function') return loadProfilAdminData();
+                if (typeof loadAkunAdminData === 'function') return loadAkunAdminData();
+            })
+        ]);
+        
+        // 2. Data modul operasional lainnya
+        await Promise.allSettled([
+            safeRun('laporan warga', () => loadLaporanWargaData()),
+            safeRun('data anggota', () => loadAnggotaData()),
+            safeRun('data armada & pos', async () => {
+                await Promise.allSettled([
+                    typeof loadArmadaTableData === 'function' ? loadArmadaTableData() : Promise.resolve(),
+                    typeof loadPosTableData === 'function' ? loadPosTableData() : Promise.resolve()
+                ]);
+            }),
+            safeRun('media & berita', () => loadMediaBeritaData())
+        ]);
+        
+        // Sinkronkan ulang badge & tampilan notifikasi setelah semua data siap
+        await syncNotifikasiPengaduanImmediately();
+        hasCompletedInitialPreload = true;
+    } finally {
+        isInitialDataPreloading = false;
+    }
+}
+
+async function onAdminLoginSuccess(targetTab = 'notifikasi') {
+    hasCompletedInitialPreload = false;
+    if (typeof setAuthLockState === 'function') {
+        setAuthLockState(true);
+    }
+    showAppPreloader('Login berhasil! Memuat informasi akun, pengaturan aplikasi, & notifikasi...');
+    await preloadInitialAppData();
+    hideAppPreloader();
+    
+    const safeTab = (!targetTab || targetTab === 'beranda') ? 'notifikasi' : targetTab;
+    localStorage.setItem('activeDamkarTab', safeTab);
+    if (typeof switchTab === 'function') {
+        switchTab(safeTab);
+    }
+    await syncNotifikasiPengaduanImmediately();
+}
+
+function forceAutoLogoutOnSessionExpired(messageText = 'Sesi Anda telah berakhir. Silakan login kembali.') {
+    // Hentikan semua interval yang sedang berjalan
+    if (typeof notifikasiIntervalId !== 'undefined' && notifikasiIntervalId) {
+        clearInterval(notifikasiIntervalId);
+        notifikasiIntervalId = null;
+    }
+    if (typeof spasialIntervalId !== 'undefined' && spasialIntervalId) {
+        clearInterval(spasialIntervalId);
+        spasialIntervalId = null;
+    }
+    if (typeof spasialPollingInterval !== 'undefined' && spasialPollingInterval) {
+        clearInterval(spasialPollingInterval);
+        spasialPollingInterval = null;
+    }
+    if (typeof sharedBeritaRetryTimer !== 'undefined' && sharedBeritaRetryTimer) {
+        clearInterval(sharedBeritaRetryTimer);
+        sharedBeritaRetryTimer = null;
+    }
+    
+    hasCompletedInitialPreload = false;
+    currentLoggedInAdminDetail = null;
+    allowedMenuKeysSet = new Set();
+    isFullMenuAccess = false;
+    
+    setStoredAuthToken('');
+    localStorage.removeItem('activeDamkarTab');
+    
+    if (typeof closeSubModal === 'function') {
+        try { closeSubModal(); } catch (_) {}
+    }
+    if (typeof closeModal === 'function') {
+        try { closeModal(); } catch (_) {}
+    }
+    
+    hideAppPreloader();
+    
+    if (!isUserTypingAuthForm) {
+        if (typeof clearAdminAuthSession === 'function') {
             clearAdminAuthSession();
         }
-        if (!isUserTypingAuthForm && typeof setAuthLockState === 'function') {
+        if (typeof setAuthLockState === 'function') {
             setAuthLockState(false);
         }
-        if (hadToken && !isUserTypingAuthForm && typeof showCoolToast === 'function') {
-            showCoolToast('Sesi Berakhir', res.message || 'Silakan login kembali.', 'warning');
+    }
+    
+    if (!isUserTypingAuthForm) {
+        if (typeof showCoolToast === 'function') {
+            showCoolToast('Sesi Berakhir', messageText, 'warning');
+        } else if (typeof showToastNotification === 'function') {
+            showToastNotification('Sesi Berakhir', messageText, 'warning');
         }
+    }
+}
+
+function handleUnauthorizedSessionResponse(res) {
+    const msgLower = String((res && res.message) || '').toLowerCase();
+    const isExpiredByText =
+        msgLower.includes('sesi berakhir') ||
+        msgLower.includes('session expired') ||
+        msgLower.includes('token expired') ||
+        msgLower.includes('tidak valid') ||
+        msgLower.includes('unauthorized');
+    
+    if (res && (res.status === 'unauthorized' || res.code === 401 || isExpiredByText)) {
+        const hadToken = typeof getStoredAuthToken === 'function' ? Boolean(getStoredAuthToken()) : false;
+        const msg = (res && res.message) ? res.message : 'Sesi telah berakhir. Silakan login kembali.';
+        forceAutoLogoutOnSessionExpired(hadToken ? msg : 'Sesi telah berakhir. Silakan login kembali.');
         return true;
     }
     return false;
@@ -2559,11 +2980,15 @@ function handleUnauthorizedSessionResponse(res) {
         const response = await originalFetch(finalInput, finalInit);
         
         if (!skipUnauthorizedLock) {
-            try {
-                const cloned = response.clone();
-                const jsonRes = await cloned.json();
-                handleUnauthorizedSessionResponse(jsonRes);
-            } catch (_) {}
+            if (response.status === 401) {
+                forceAutoLogoutOnSessionExpired('Sesi telah berakhir. Silakan login kembali.');
+            } else {
+                try {
+                    const cloned = response.clone();
+                    const jsonRes = await cloned.json();
+                    handleUnauthorizedSessionResponse(jsonRes);
+                } catch (_) {}
+            }
         }
         
         return response;
@@ -16098,6 +16523,554 @@ document.addEventListener('DOMContentLoaded', function() {
         }, true);
     }
 });
+
+// =========================================================
+// PENGATURAN NOMOR DARURAT (SHEET: Nomor Darurat -> A, B, C)
+// =========================================================
+let nomorDaruratCache = [];
+let nomorDaruratActiveFilter = "SEMUA";
+let nomorDaruratPollTimer = null;
+
+function getAdminSessionToken() {
+    if (typeof currentSessionToken === "string" && currentSessionToken.trim()) return currentSessionToken.trim();
+    if (window.adminSession && window.adminSession.sessionToken) return String(window.adminSession.sessionToken).trim();
+    try {
+        return (
+            sessionStorage.getItem("satria_admin_token") ||
+            localStorage.getItem("satria_admin_token") ||
+            ""
+        ).trim();
+    } catch (_) {
+        return "";
+    }
+}
+
+function escapeHtmlTextND(s) {
+    return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function escapeHtmlAttrND(s) {
+    return escapeHtmlTextND(s).replace(/'/g, "&#39;");
+}
+
+function escapeJsStringND(s) {
+    return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+function getKategoriBadgeClassND(kategori) {
+    const k = String(kategori || "").toLowerCase();
+    if (k.includes("kebakaran")) return "cat-kebakaran";
+    if (k.includes("rescue") || k.includes("penyelamatan")) return "cat-rescue";
+    if (k.includes("medis") || k.includes("ambulans")) return "cat-medis";
+    if (k.includes("bencana")) return "cat-bencana";
+    return "";
+}
+
+function syncNomorDaruratCategoryOptions() {
+    const selectEl = document.getElementById("ndKategori");
+    const filterBar = document.getElementById("ndCategoryFilterBar");
+    if (!selectEl) return;
+
+    const baseCats = ["Kebakaran", "Rescue", "Medis", "Bencana", "Umum"];
+    const extraCats = Array.isArray(window.kategoriList)
+        ? window.kategoriList.map((k) => String(k || "").trim()).filter(Boolean)
+        : [];
+    const dataCats = Array.isArray(nomorDaruratCache)
+        ? nomorDaruratCache.map((item) => String(item.kategori || "").trim()).filter(Boolean)
+        : [];
+    const merged = Array.from(new Set([...baseCats, ...extraCats, ...dataCats]));
+
+    const currentVal = selectEl.value;
+    selectEl.innerHTML =
+        `<option value="" disabled ${!currentVal ? "selected" : ""}>Pilih Kategori...</option>` +
+        merged
+            .map((cat) => `<option value="${escapeHtmlAttrND(cat)}">${escapeHtmlTextND(cat)}</option>`)
+            .join("");
+
+    if (currentVal && merged.includes(currentVal)) {
+        selectEl.value = currentVal;
+    }
+
+    if (filterBar) {
+        const filterCats = ["SEMUA", ...merged];
+        filterBar.innerHTML = filterCats
+            .map((cat) => {
+                const label = cat === "SEMUA" ? "Semua" : cat;
+                const isActive = String(nomorDaruratActiveFilter || "SEMUA").toLowerCase() === cat.toLowerCase();
+                return `<button type="button" class="nd-filter-pill ${isActive ? "active" : ""}" data-cat="${escapeHtmlAttrND(cat)}" onclick="setNomorDaruratFilter('${escapeJsStringND(cat)}', this)">${escapeHtmlTextND(label)}</button>`;
+            })
+            .join("");
+    }
+}
+
+function openNomorDaruratPopupModal() {
+    const modal = document.getElementById("nomorDaruratPopupModal");
+    if (!modal) return;
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    syncNomorDaruratCategoryOptions();
+    loadNomorDaruratRealtime(false);
+    startNomorDaruratRealtimePolling();
+}
+
+function closeNomorDaruratPopupModal() {
+    const modal = document.getElementById("nomorDaruratPopupModal");
+    if (!modal) return;
+    modal.classList.add("hidden");
+    document.body.style.overflow = "auto";
+    stopNomorDaruratRealtimePolling();
+    resetNomorDaruratForm();
+}
+
+function startNomorDaruratRealtimePolling() {
+    stopNomorDaruratRealtimePolling();
+    nomorDaruratPollTimer = setInterval(() => {
+        const modal = document.getElementById("nomorDaruratPopupModal");
+        if (!modal || modal.classList.contains("hidden") || document.hidden) return;
+        loadNomorDaruratRealtime(false);
+    }, 8000);
+}
+
+function stopNomorDaruratRealtimePolling() {
+    if (nomorDaruratPollTimer) {
+        clearInterval(nomorDaruratPollTimer);
+        nomorDaruratPollTimer = null;
+    }
+}
+
+function setNomorDaruratFilter(category, btnEl) {
+    nomorDaruratActiveFilter = category || "SEMUA";
+    document.querySelectorAll("#ndCategoryFilterBar .nd-filter-pill").forEach((el) => {
+        el.classList.remove("active");
+    });
+    if (btnEl) btnEl.classList.add("active");
+    renderNomorDaruratList();
+}
+
+function normalizeNomorDaruratRow(raw, idx) {
+    if (Array.isArray(raw)) {
+        return {
+            no: idx + 1,
+            rowIndex: idx + 2,
+            telpon: String(raw[0] || "").trim(),
+            whatsapp: String(raw[1] || "").trim(),
+            kategori: String(raw[2] || "").trim()
+        };
+    }
+    const obj = raw || {};
+    return {
+        no: Number(obj.no || (idx + 1)),
+        rowIndex: Number(obj.rowIndex || (idx + 2)),
+        telpon: String(obj.telpon || "").trim(),
+        whatsapp: String(obj.whatsapp || "").trim(),
+        kategori: String(obj.kategori || "").trim()
+    };
+}
+
+function renderNomorDaruratList() {
+    syncNomorDaruratCategoryOptions();
+    
+    const container = document.getElementById("nomorDaruratListContainer");
+    const countBadge = document.getElementById("nd-pengaturan-count-badge");
+    if (countBadge) countBadge.textContent = String(nomorDaruratCache.length);
+    if (!container) return;
+    
+    const searchInput = document.getElementById("ndSearchInput");
+    const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    
+    const filtered = nomorDaruratCache.filter((item) => {
+        const matchCat =
+            nomorDaruratActiveFilter === "SEMUA" ||
+            String(item.kategori || "").toLowerCase() === nomorDaruratActiveFilter.toLowerCase();
+        if (!matchCat) return false;
+        if (!q) return true;
+        return [String(item.no), item.telpon, item.whatsapp, item.kategori]
+            .some((v) => String(v || "").toLowerCase().includes(q));
+    });
+    
+    if (filtered.length === 0) {
+        container.innerHTML = `
+            <div style="text-align:center; padding:2rem 1rem; color:#64748b;">
+                <i class="fas fa-phone-slash fa-lg" style="color:#94a3b8; margin-bottom:0.45rem;"></i>
+                <p style="margin:0; font-size:0.82rem; font-weight:700; color:#334155;">
+                    ${q || nomorDaruratActiveFilter !== "SEMUA" ? "Tidak ada data yang sesuai filter." : "Belum ada data pada sheet Nomor Darurat."}
+                </p>
+            </div>
+        `;
+        return;
+    }
+    
+    const rowsHtml = filtered.map((item, idx) => {
+        const delayMs = Math.min(idx * 45, 360);
+        const cleanTel = item.telpon.replace(/[^+\d]/g, "");
+        const telHref = cleanTel ? `tel:${cleanTel}` : "javascript:void(0)";
+        let cleanWa = item.whatsapp.replace(/[^\d]/g, "");
+        if (cleanWa.startsWith("0")) cleanWa = "62" + cleanWa.slice(1);
+        const waHref = cleanWa ? `https://wa.me/${cleanWa}` : "javascript:void(0)";
+        const catClass = getKategoriBadgeClassND(item.kategori);
+        
+        return `
+            <tr class="nd-anim-row" style="animation-delay:${delayMs}ms;">
+                <td style="width:64px;">
+                    <span class="nd-no-label">${item.no}</span>
+                </td>
+                <td>
+                    ${item.telpon
+                        ? `<a href="${escapeHtmlAttrND(telHref)}" class="nd-tel-badge">
+                               <i class="fas fa-phone-alt"></i>
+                               <span>${escapeHtmlTextND(item.telpon)}</span>
+                           </a>`
+                        : `<span style="color:#94a3b8; font-weight:700;">-</span>`}
+                </td>
+                <td>
+                    ${item.whatsapp
+                        ? `<a href="${escapeHtmlAttrND(waHref)}" ${cleanWa ? 'target="_blank" rel="noopener"' : ""} class="nd-tel-badge" style="color:#15803d; background:#f0fdf4; border-color:#86efac;">
+                               <i class="fab fa-whatsapp"></i>
+                               <span>${escapeHtmlTextND(item.whatsapp)}</span>
+                           </a>`
+                        : `<span style="color:#94a3b8; font-weight:700;">-</span>`}
+                </td>
+                <td>
+                    <span class="nd-cat-badge ${catClass}">
+                        <i class="fas fa-tag"></i>
+                        <span>${escapeHtmlTextND(item.kategori || "-")}</span>
+                    </span>
+                </td>
+                <td style="text-align:right; white-space:nowrap;">
+                    <div class="nd-action-group">
+                        <button type="button"
+                            onclick="editNomorDaruratItem(${item.no}, ${item.rowIndex}, '${escapeJsStringND(item.telpon)}', '${escapeJsStringND(item.whatsapp)}', '${escapeJsStringND(item.kategori)}')"
+                            class="nd-act-btn edit"
+                            title="Edit Nomor Darurat">
+                            <i class="fas fa-pen-to-square"></i>
+                            <span>Edit</span>
+                        </button>
+                        <button type="button"
+                            onclick="deleteNomorDaruratItem(${item.rowIndex}, ${item.no}, '${escapeJsStringND(item.telpon)}', '${escapeJsStringND(item.whatsapp)}', '${escapeJsStringND(item.kategori)}')"
+                            class="nd-act-btn delete"
+                            title="Hapus Nomor Darurat">
+                            <i class="fas fa-trash-can"></i>
+                            <span>Hapus</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join("");
+
+    container.innerHTML = `
+        <table class="nd-modern-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Telpon</th>
+                    <th>No. WhatsApp</th>
+                    <th>Kategori</th>
+                    <th style="text-align:right;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+        </table>
+    `;
+}
+
+async function loadNomorDaruratRealtime(showFeedback = false) {
+    const endpoint = typeof GAS_URL !== "undefined" ? GAS_URL : "";
+    if (!endpoint) return;
+
+    const refreshIcon = document.getElementById("nd-refresh-icon");
+    if (refreshIcon && showFeedback) refreshIcon.classList.add("fa-spin");
+
+    if (nomorDaruratCache.length === 0) {
+        const container = document.getElementById("nomorDaruratListContainer");
+        if (container) {
+            container.innerHTML = `
+                <div style="text-align:center; padding:1.75rem 1rem; color:#64748b;">
+                    <i class="fas fa-spinner fa-spin fa-lg" style="color:#dc2626;"></i>
+                    <p style="margin:0.5rem 0 0; font-size:0.78rem; font-weight:600;">Mengambil data realtime dari sheet Nomor Darurat...</p>
+                </div>
+            `;
+        }
+    }
+
+    try {
+        const sep = endpoint.includes("?") ? "&" : "?";
+        const token = encodeURIComponent(getAdminSessionToken());
+        const res = await fetch(`${endpoint}${sep}action=getNomorDarurat&sessionToken=${token}&_t=${Date.now()}`, {
+            cache: "no-store"
+        });
+        const result = await res.json();
+
+        if (result && result.status === "success" && Array.isArray(result.data)) {
+            nomorDaruratCache = result.data.map((row, idx) => normalizeNomorDaruratRow(row, idx));
+            renderNomorDaruratList();
+            if (showFeedback && typeof showToast === "function") {
+                showToast("Nomor Darurat tersinkronisasi", "success");
+            }
+        } else {
+            renderNomorDaruratList();
+        }
+    } catch (err) {
+        console.error("Gagal memuat Nomor Darurat:", err);
+        if (showFeedback && typeof showToast === "function") {
+            showToast("Gagal memuat sheet Nomor Darurat", "error");
+        }
+    } finally {
+        if (refreshIcon) refreshIcon.classList.remove("fa-spin");
+    }
+}
+
+function editNomorDaruratItem(noUrut, rowIndex, telpon, whatsapp, kategori) {
+    syncNomorDaruratCategoryOptions();
+
+    const editRowEl = document.getElementById("ndEditRowIndex");
+    const telEl = document.getElementById("ndTelpon");
+    const waEl = document.getElementById("ndWhatsapp");
+    const katEl = document.getElementById("ndKategori");
+
+    if (editRowEl) editRowEl.value = String(rowIndex || "");
+    if (telEl) telEl.value = telpon || "";
+    if (waEl) waEl.value = whatsapp || "";
+
+    if (katEl) {
+        if (kategori && !Array.from(katEl.options).some((opt) => opt.value === kategori)) {
+            const opt = document.createElement("option");
+            opt.value = kategori;
+            opt.textContent = kategori;
+            katEl.appendChild(opt);
+        }
+        katEl.value = kategori || "";
+    }
+
+    const titleEl = document.getElementById("ndFormModeTitle");
+    const btnTextEl = document.getElementById("ndSubmitBtnText");
+    const cancelBtnEl = document.getElementById("ndCancelEditBtn");
+
+    if (titleEl) {
+        titleEl.innerHTML = `<i class="fas fa-pen-to-square" style="color:#2563eb; margin-right:4px;"></i> Edit Nomor Darurat <span class="nd-no-label" style="min-width:1.45rem; height:1.45rem; font-size:0.68rem; margin-left:4px;">${noUrut}</span>`;
+    }
+    if (btnTextEl) btnTextEl.textContent = "Perbarui Nomor";
+    if (cancelBtnEl) cancelBtnEl.style.display = "inline-flex";
+    if (telEl) telEl.focus();
+}
+
+function resetNomorDaruratForm() {
+    const form = document.getElementById("nomorDaruratForm");
+    if (form) form.reset();
+
+    const rowEl = document.getElementById("ndEditRowIndex");
+    if (rowEl) rowEl.value = "";
+
+    const katEl = document.getElementById("ndKategori");
+    if (katEl) katEl.selectedIndex = 0;
+
+    const titleEl = document.getElementById("ndFormModeTitle");
+    if (titleEl) titleEl.innerHTML = `<i class="fas fa-plus-circle" style="color:#dc2626; margin-right:4px;"></i> Tambah Nomor Darurat`;
+
+    const btnText = document.getElementById("ndSubmitBtnText");
+    if (btnText) btnText.textContent = "Simpan Nomor Darurat";
+
+    const cancelBtn = document.getElementById("ndCancelEditBtn");
+    if (cancelBtn) cancelBtn.style.display = "none";
+}
+
+async function handleSaveNomorDarurat(e) {
+    e.preventDefault();
+    const endpoint = typeof GAS_URL !== "undefined" ? GAS_URL : "";
+    if (!endpoint) return;
+
+    const telpon = document.getElementById("ndTelpon").value.trim();
+    const whatsapp = document.getElementById("ndWhatsapp").value.trim();
+    const kategori = document.getElementById("ndKategori").value.trim();
+
+    if (!telpon && !whatsapp) {
+        if (typeof showToast === "function") showToast("Isi minimal Telpon atau No. WhatsApp", "error");
+        return;
+    }
+    if (!kategori) {
+        if (typeof showToast === "function") showToast("Pilih kategori terlebih dahulu", "error");
+        return;
+    }
+
+    const rowIndexVal = document.getElementById("ndEditRowIndex").value.trim();
+    const isEdit = rowIndexVal !== "";
+    const submitBtn = document.getElementById("ndSubmitBtn");
+    const oriHtml = submitBtn ? submitBtn.innerHTML : "";
+
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>Menyimpan...</span>`;
+    }
+
+    try {
+        const res = await fetch(endpoint, {
+            method: "POST",
+            body: JSON.stringify({
+                action: isEdit ? "editNomorDarurat" : "tambahNomorDarurat",
+                sessionToken: getAdminSessionToken(),
+                rowIndex: isEdit ? Number(rowIndexVal) : undefined,
+                telpon: telpon,
+                whatsapp: whatsapp,
+                kategori: kategori
+            })
+        });
+        const result = await res.json();
+
+        if (result && result.status === "success") {
+            resetNomorDaruratForm();
+            await loadNomorDaruratRealtime(false);
+            if (typeof showToast === "function") {
+                showToast(isEdit ? "Nomor darurat diperbarui" : "Nomor darurat disimpan", "success");
+            }
+        } else if (typeof showToast === "function") {
+            showToast((result && result.message) || "Gagal menyimpan nomor darurat", "error");
+        }
+    } catch (err) {
+        console.error("Gagal menyimpan Nomor Darurat:", err);
+        if (typeof showToast === "function") showToast("Kesalahan jaringan saat menyimpan", "error");
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = oriHtml;
+        }
+    }
+}
+
+function deleteNomorDaruratItem(rowIndex, noUrut, telpon = "", whatsapp = "", kategori = "") {
+    const modal = document.getElementById("ndDeleteConfirmModal");
+    const previewBox = document.getElementById("ndDeletePreviewBox");
+    if (!modal || !previewBox) return;
+    
+    pendingDeleteNomorDarurat = {
+        rowIndex: Number(rowIndex),
+        noUrut: Number(noUrut)
+    };
+    
+    const catClass = getKategoriBadgeClassND(kategori);
+    previewBox.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem; padding-bottom:0.5rem; border-bottom:1px dashed #e2e8f0;">
+            <span class="nd-no-label" style="min-width:1.65rem; height:1.65rem; font-size:0.72rem;">No. ${noUrut}</span>
+            <span class="nd-cat-badge ${catClass}">
+                <i class="fas fa-tag"></i>
+                <span>${escapeHtmlTextND(kategori || "-")}</span>
+            </span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; font-size:0.75rem;">
+            <div>
+                <div style="font-size:0.66rem; font-weight:700; color:#64748b; margin-bottom:2px;">Telpon</div>
+                <div style="font-weight:800; color:#0f172a; font-family:'JetBrains Mono',monospace;">
+                    <i class="fas fa-phone-alt" style="color:#dc2626; margin-right:4px;"></i>${escapeHtmlTextND(telpon || "-")}
+                </div>
+            </div>
+            <div>
+                <div style="font-size:0.66rem; font-weight:700; color:#64748b; margin-bottom:2px;">No. WhatsApp</div>
+                <div style="font-weight:800; color:#15803d; font-family:'JetBrains Mono',monospace;">
+                    <i class="fab fa-whatsapp" style="margin-right:4px;"></i>${escapeHtmlTextND(whatsapp || "-")}
+                </div>
+            </div>
+        </div>
+    `;
+    
+    modal.classList.remove("hidden");
+}
+
+function closeDeleteNomorDaruratModal() {
+    const modal = document.getElementById("ndDeleteConfirmModal");
+    if (modal) modal.classList.add("hidden");
+    pendingDeleteNomorDarurat = null;
+}
+
+async function confirmExecuteDeleteNomorDarurat() {
+    const endpoint = typeof GAS_URL !== "undefined" ? GAS_URL : "";
+    if (!endpoint || !pendingDeleteNomorDarurat) return;
+    
+    const { rowIndex, noUrut } = pendingDeleteNomorDarurat;
+    const proceedBtn = document.getElementById("ndConfirmProceedBtn");
+    const cancelBtn = document.getElementById("ndConfirmCancelBtn");
+    const oriHtml = proceedBtn ? proceedBtn.innerHTML : "";
+    
+    if (proceedBtn) {
+        proceedBtn.disabled = true;
+        proceedBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>Menghapus...</span>`;
+    }
+    if (cancelBtn) cancelBtn.disabled = true;
+    
+    try {
+        const res = await fetch(endpoint, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "hapusNomorDarurat",
+                sessionToken: getAdminSessionToken(),
+                rowIndex: rowIndex
+            })
+        });
+        const result = await res.json();
+        
+        closeDeleteNomorDaruratModal();
+        
+        if (result && result.status === "success") {
+            await loadNomorDaruratRealtime(false);
+            if (typeof showToast === "function") {
+                showToast(`Nomor darurat No. ${noUrut} berhasil dihapus`, "success");
+            }
+        } else if (typeof showToast === "function") {
+            showToast((result && result.message) || "Gagal menghapus nomor darurat", "error");
+        }
+    } catch (err) {
+        console.error("Gagal menghapus Nomor Darurat:", err);
+        if (typeof showToast === "function") {
+            showToast("Kesalahan jaringan saat menghapus data", "error");
+        }
+    } finally {
+        if (proceedBtn) {
+            proceedBtn.disabled = false;
+            proceedBtn.innerHTML = oriHtml;
+        }
+        if (cancelBtn) cancelBtn.disabled = false;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    syncNomorDaruratCategoryOptions();
+    loadNomorDaruratRealtime(false);
+});
+
+// =========================================================
+// PAKSA LOAD & RENDER NOTIFIKASI PENGADUAN (BADGE + HALAMAN)
+// =========================================================
+async function syncNotifikasiPengaduanImmediately() {
+    if (typeof loadNotifikasiPengaduanData === 'function') {
+        try {
+            // Panggil dengan mode tampilkan/render (bukan silent-only)
+            await loadNotifikasiPengaduanData(false, true);
+        } catch (e) {
+            try {
+                await loadNotifikasiPengaduanData(true, false);
+            } catch (_) {}
+        }
+    }
+    
+    // Paksa update badge & render ulang daftar jika fungsi terpisah tersedia
+    if (typeof updateNotifikasiBadge === 'function') {
+        try { updateNotifikasiBadge(); } catch (_) {}
+    }
+    if (typeof updateBadgeNotifikasi === 'function') {
+        try { updateBadgeNotifikasi(); } catch (_) {}
+    }
+    if (typeof renderNotifikasiPengaduan === 'function') {
+        try { renderNotifikasiPengaduan(); } catch (_) {}
+    }
+    if (typeof renderNotifikasiPengaduanData === 'function') {
+        try { renderNotifikasiPengaduanData(); } catch (_) {}
+    }
+    if (typeof applyHakAksesMenu === 'function') {
+        try { applyHakAksesMenu(); } catch (_) {}
+    }
+}
  
 </script>
 </body>
