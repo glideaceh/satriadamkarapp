@@ -1361,7 +1361,7 @@
         <!-- Tombol Pop-up Kategori Kejadian -->
         <button type="button" data-menu-key="Kategori Kejadian" onclick="openKategoriPopupModal()" class="pengaturan-action-card tap-scale">
             <div class="pengaturan-action-left">
-                <div class="pengaturan-action-icon grad-red" style="color: #ffffff;">
+                <div class="pengaturan-action-icon grad-orange" style="color: #ffffff;">
                     <i class="fas fa-tags"></i>
                 </div>
                 <div>
@@ -10419,7 +10419,45 @@ function openDetailMediaModal(rowIndex) {
     if (!row) return;
     
     const fotoUrl = getDirectImageUrl(row[8] || '').replace('PERSONEL', 'BERITA');
+    const foto2Raw = (row[9] || '').toString().trim();
+    const foto2Url = foto2Raw ? getDirectImageUrl(foto2Raw).replace('PERSONEL', 'BERITA') : '';
     const isHeadline = (row[6] || '').toString().trim().toLowerCase() === 'headline';
+    
+    const rawDeskripsi = (row[1] || '-').toString().trim();
+    let paragraphs = rawDeskripsi
+        .split(/\r?\n+/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+    
+    if (paragraphs.length <= 1 && rawDeskripsi.length > 320) {
+        const sentences = rawDeskripsi.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || [rawDeskripsi];
+        const grouped = [];
+        for (let i = 0; i < sentences.length; i += 3) {
+            grouped.push(sentences.slice(i, i + 3).join('').trim());
+        }
+        if (grouped.length > 1) paragraphs = grouped;
+    }
+    
+    const foto2Html = foto2Url ?
+        `
+            <figure style="margin: 0.95rem 0; border-radius: 0.875rem; overflow: hidden; border: 1px solid var(--slate-200); background: #ffffff;">
+                <img src="${foto2Url}" alt="Foto Pendukung Berita"
+                     style="width: 100%; max-height: 240px; object-fit: cover; display: block;"
+                     onerror="this.closest('figure').style.display='none';">
+            </figure>
+        ` :
+        '';
+    
+    const insertAfterIdx = paragraphs.length >= 5 ?
+        3 :
+        Math.max(0, Math.floor(paragraphs.length / 2) - 1);
+    
+    const deskripsiHtml = paragraphs.length > 0 ?
+        paragraphs.map((p, idx) => {
+            const pTag = `<p style="margin: 0 0 0.75rem 0;">${p}</p>`;
+            return foto2Html && idx === insertAfterIdx ? (pTag + foto2Html) : pTag;
+        }).join('') + (foto2Html && insertAfterIdx >= paragraphs.length ? foto2Html : '') :
+        foto2Html;
     
     document.getElementById('sub-modal-title').textContent = "Detail Berita & Informasi";
     document.getElementById('sub-modal-subtitle').textContent = row[4] || 'Satria Media';
@@ -10448,8 +10486,8 @@ function openDetailMediaModal(rowIndex) {
                 <span style="background: var(--blue-50); color: var(--blue-600); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px;">Label: ${row[5] || '-'}</span>
             </div>
 
-            <div style="background: var(--slate-50); padding: 1rem; border-radius: 0.875rem; border: 1px solid var(--slate-200); font-size: 0.8125rem; color: var(--slate-800); line-height: 1.6; white-space: pre-line;">
-                ${row[1] || '-'}
+            <div style="background: var(--slate-50); padding: 1rem; border-radius: 0.875rem; border: 1px solid var(--slate-200); font-size: 0.8125rem; color: var(--slate-800); line-height: 1.65;">
+                ${deskripsiHtml}
             </div>
 
             <div style="display: flex; gap: 8px;">
@@ -10463,7 +10501,7 @@ function openDetailMediaModal(rowIndex) {
         </div>
     `;
     document.getElementById('sub-modal-backdrop').classList.add('show');
-document.getElementById('sub-modal-backdrop').style.zIndex = '99999999';
+    document.getElementById('sub-modal-backdrop').style.zIndex = '99999999';
 }
 
 // Form Tambah Berita
@@ -10531,85 +10569,110 @@ function openFormEditMedia(rowIndex) {
 
 function renderFormMedia(mode, data = {}) {
     const isEdit = mode === 'edit';
+    const fotoLamaVal = data.fotoUrlLama || data.foto || '';
+    const foto2LamaVal = data.foto2UrlLama || data.foto2 || '';
     const optionsKategori = currentJenisBeritaList.map(k =>
         `<option value="${k}" ${data.kategori === k ? 'selected' : ''}>${k}</option>`
     ).join('');
-
+    
     document.getElementById('sub-modal-body').innerHTML = `
-    <div id="media-form-scroll" class="modal-body-scrollable" style="position: relative;">
-        <form id="form-media-berita" onsubmit="submitFormMedia(event, '${mode}', ${data.rowIndex || 0})">
-            <input type="hidden" id="media-foto-lama" value="${data.fotoUrlLama || ''}">
-
-            <div class="form-group">
-                <label class="form-label">Judul Berita <span style="color:red;">*</span></label>
-                <input type="text" id="media-judul" class="form-input-custom" required placeholder="Masukkan judul berita..." value="${data.judul || ''}">
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Deskripsi <span style="color:red;">*</span></label>
-                <textarea id="media-deskripsi" class="form-input-custom" rows="4" required placeholder="Tuliskan isi lengkap berita atau informasi...">${data.deskripsi || ''}</textarea>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Lokasi <span style="color:red;">*</span></label>
-                <input type="text" id="media-lokasi" class="form-input-custom" required placeholder="Contoh: Pasar Induk Malinau" value="${data.lokasi || ''}">
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Kategori <span style="color:red;">*</span></label>
-                <select id="media-kategori" class="form-input-custom" required style="cursor:pointer;">
-                    <option value="">-- Pilih Kategori Berita --</option>
-                    ${optionsKategori}
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Label <span style="color:red;">*</span></label>
-                <input type="text" id="media-label" class="form-input-custom" required placeholder="Contoh: Edukasi, Darurat, Kegiatan" value="${data.label || ''}">
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Status Headline</label>
-                <div class="switch-toggle-wrap">
-                    <div>
-                        <div style="font-size: 0.8125rem; font-weight: 800; color: var(--slate-800);">Jadikan Berita Headline</div>
-                        <div style="font-size: 10px; color: var(--slate-500);">Tersimpan otomatis sebagai teks "Headline" jika aktif</div>
-                    </div>
-                    <label class="switch-control">
-                        <input type="checkbox" id="media-headline-switch" ${data.headline ? 'checked' : ''}>
-                        <span class="switch-slider"></span>
-                    </label>
+<div id="media-form-scroll" class="modal-body-scrollable" style="position: relative;">
+    <form id="form-media-berita" onsubmit="submitFormMedia(event, '${mode}', ${data.rowIndex || 0})">
+        <input type="hidden" id="media-foto-lama" value="${fotoLamaVal}">
+        <input type="hidden" id="media-foto2-lama" value="${foto2LamaVal}">
+        
+        <div class="form-group">
+            <label class="form-label">Judul Berita <span style="color:red;">*</span></label>
+            <input type="text" id="media-judul" class="form-input-custom" required placeholder="Masukkan judul berita..." value="${data.judul || ''}">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Deskripsi <span style="color:red;">*</span></label>
+            <textarea id="media-deskripsi" class="form-input-custom" rows="4" required placeholder="Tuliskan isi lengkap berita atau informasi...">${data.deskripsi || ''}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Lokasi <span style="color:red;">*</span></label>
+            <input type="text" id="media-lokasi" class="form-input-custom" required placeholder="Contoh: Pasar Induk Malinau" value="${data.lokasi || ''}">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Kategori <span style="color:red;">*</span></label>
+            <select id="media-kategori" class="form-input-custom" required style="cursor:pointer;">
+                <option value="">-- Pilih Kategori Berita --</option>
+                ${optionsKategori}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Label <span style="color:red;">*</span></label>
+            <input type="text" id="media-label" class="form-input-custom" required placeholder="Contoh: Edukasi, Darurat, Kegiatan" value="${data.label || ''}">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Status Headline</label>
+            <div class="switch-toggle-wrap">
+                <div>
+                    <div style="font-size: 0.8125rem; font-weight: 800; color: var(--slate-800);">Jadikan Berita Headline</div>
+                    <div style="font-size: 10px; color: var(--slate-500);">Tersimpan otomatis sebagai teks "Headline" jika aktif</div>
                 </div>
+                <label class="switch-control">
+                    <input type="checkbox" id="media-headline-switch" ${data.headline ? 'checked' : '' }>
+                    <span class="switch-slider"></span>
+                </label>
             </div>
-
-            <div class="form-group">
-                <label class="form-label">Nama Penulis / Petugas <span style="color:red;">*</span></label>
-                <input type="text" id="media-nama" class="form-input-custom" required placeholder="Nama penulis / admin..." value="${data.nama || ''}">
-            </div>
-
-            <div class="form-group">
-                <label class="form-label">Foto Berita ${isEdit ? '(Opsional - Kosongkan jika tidak diganti)' : '<span style="color:red;">*</span>'}</label>
-                <input type="file" id="media-foto-file" class="form-input-custom" accept="image/*" ${isEdit ? '' : 'required'}>
-            </div>
-
-            <div style="margin-top: 1.5rem; display: flex; gap: 10px; padding-bottom: 1rem;">
-                <button type="button" onclick="closeSubModal()" class="tap-scale" style="flex:1; padding:0.75rem; border-radius:0.875rem; background:var(--slate-200); color:var(--slate-700); font-weight:700; border:none; cursor:pointer;">Batal</button>
-                <button type="submit" class="btn-blue tap-scale" style="flex:1; background: linear-gradient(135deg, #ec4899, #db2777); display:flex; align-items:center; justify-content:center; gap:8px;">
-                    <i class="fas fa-save"></i> ${isEdit ? 'Simpan Perubahan' : 'Publikasikan'}
-                </button>
-            </div>
-        </form>
-    </div>
-    `;
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Nama Penulis / Petugas <span style="color:red;">*</span></label>
+            <input type="text" id="media-nama" class="form-input-custom" required placeholder="Nama penulis / admin..." value="${data.nama || ''}">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Foto Berita ${isEdit ? '(Opsional - Kosongkan jika tidak diganti)' : '<span style="color:red;">*</span>'}</label>
+            <input type="file" id="media-foto-file" class="form-input-custom" accept="image/*" ${isEdit ? '' : 'required' }>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Foto Kedua / Sisipan Tengah Artikel ${isEdit ? '(Opsional - Kosongkan jika tidak diganti)' : '(Opsional - Kolom J)'}</label>
+            <input type="file" id="media-foto2-file" class="form-input-custom" accept="image/*">
+            ${foto2LamaVal ? `<div style="margin-top:6px; font-size:11px; color:var(--slate-500);"><i class="fas fa-image"></i> Foto kedua aktif tersimpan (akan dipertahankan jika tidak dipilih file baru)</div>` : ''}
+        </div>
+        
+        <div style="margin-top: 1.5rem; display: flex; gap: 10px; padding-bottom: 1rem;">
+            <button type="button" onclick="closeSubModal()" class="tap-scale" style="flex:1; padding:0.75rem; border-radius:0.875rem; background:var(--slate-200); color:var(--slate-700); font-weight:700; border:none; cursor:pointer;">Batal</button>
+            <button type="submit" class="btn-blue tap-scale" style="flex:1; background: linear-gradient(135deg, #ec4899, #db2777); display:flex; align-items:center; justify-content:center; gap:8px;">
+                <i class="fas fa-save"></i> ${isEdit ? 'Simpan Perubahan' : 'Publikasikan'}
+            </button>
+        </div>
+    </form>
+</div>
+`;
 }
 
 function submitFormMedia(e, mode, rowIndex) {
     e.preventDefault();
+    const isEdit = mode === 'edit';
     const fileInput = document.getElementById('media-foto-file');
+    const file2Input = document.getElementById('media-foto2-file');
+    const fotoLamaEl = document.getElementById('media-foto-lama');
+    const foto2LamaEl = document.getElementById('media-foto2-lama');
     const isHeadline = document.getElementById('media-headline-switch').checked;
-
+    
+    const existingRow = (typeof globalMediaData !== 'undefined' && Array.isArray(globalMediaData) && rowIndex >= 2) ?
+        globalMediaData[rowIndex - 2] :
+        null;
+    
+    const fotoUrlLamaFinal = isEdit ?
+        ((fotoLamaEl && fotoLamaEl.value.trim()) || (existingRow && existingRow[8]) || '') :
+        '';
+    
+    const foto2UrlLamaFinal = isEdit ?
+        ((foto2LamaEl && foto2LamaEl.value.trim()) || (existingRow && existingRow[9]) || '') :
+        '';
+    
     const payload = {
-        action: mode === 'edit' ? 'editBerita' : 'tambahBerita',
+        action: isEdit ? 'editBerita' : 'tambahBerita',
         rowIndex: rowIndex,
         judul: document.getElementById('media-judul').value.trim(),
         deskripsi: document.getElementById('media-deskripsi').value.trim(),
@@ -10618,51 +10681,80 @@ function submitFormMedia(e, mode, rowIndex) {
         label: document.getElementById('media-label').value.trim(),
         headline: isHeadline ? 'Headline' : '',
         nama: document.getElementById('media-nama').value.trim(),
-        fotoUrlLama: document.getElementById('media-foto-lama').value,
+        fotoUrlLama: fotoUrlLamaFinal,
         fotoBase64: '',
-        fotoFileName: ''
+        fotoFileName: '',
+        foto2UrlLama: foto2UrlLamaFinal,
+        foto2Base64: '',
+        foto2FileName: ''
     };
-
+    
     document.getElementById('sub-modal-body').innerHTML = `
         <div style="text-align:center; padding: 2.5rem 0;">
             <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #ec4899;"></i>
             <p style="margin-top:0.75rem; font-weight:600; font-size:0.8125rem; color:var(--slate-600);">Menyimpan &amp; mengunggah berita ke server...</p>
         </div>
     `;
-
-    if (fileInput.files.length > 0) {
-        const file = fileInput.files[0];
+    
+    const readFileAsBase64 = (file) => new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = function(evt) {
-            payload.fotoBase64 = evt.target.result.split(',')[1];
-            payload.fotoFileName = file.name;
-            sendMediaToBackend(payload);
+        reader.onload = (evt) => {
+            const raw = String(evt.target.result || '');
+            resolve(raw.includes(',') ? raw.split(',')[1] : raw);
         };
+        reader.onerror = reject;
         reader.readAsDataURL(file);
-    } else {
-        sendMediaToBackend(payload);
+    });
+    
+    const tasks = [];
+    
+    if (fileInput && fileInput.files.length > 0) {
+        const file1 = fileInput.files[0];
+        payload.fotoFileName = file1.name;
+        tasks.push(
+            readFileAsBase64(file1).then((b64) => {
+                payload.fotoBase64 = b64;
+            })
+        );
     }
+    
+    if (file2Input && file2Input.files.length > 0) {
+        const file2 = file2Input.files[0];
+        payload.foto2FileName = file2.name;
+        tasks.push(
+            readFileAsBase64(file2).then((b64) => {
+                payload.foto2Base64 = b64;
+            })
+        );
+    }
+    
+    Promise.all(tasks)
+        .then(() => sendMediaToBackend(payload))
+        .catch((err) => {
+            console.error(err);
+            showToastNotification('Gagal Membaca File', 'Terjadi kesalahan saat memproses gambar.', 'warning');
+        });
 }
 
 function sendMediaToBackend(payload) {
     fetch(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify(payload)
-    })
-    .then(res => res.json())
-    .then(res => {
-        if (res.status === 'success') {
-            showToastNotification('Berhasil', res.message, 'success');
-            closeSubModal();
-            loadMediaBeritaData();
-        } else {
-            showToastNotification('Gagal', res.message || 'Gagal menyimpan berita', 'warning');
-        }
-    })
-    .catch(err => {
-        console.error(err);
-        showToastNotification('Kesalahan Koneksi', 'Gagal terhubung ke server.', 'warning');
-    });
+            method: 'POST',
+            body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(res => {
+            if (res.status === 'success') {
+                showToastNotification('Berhasil', res.message, 'success');
+                closeSubModal();
+                loadMediaBeritaData();
+            } else {
+                showToastNotification('Gagal', res.message || 'Gagal menyimpan berita', 'warning');
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            showToastNotification('Kesalahan Koneksi', 'Gagal terhubung ke server.', 'warning');
+        });
 }
     
 /* =========================================================
