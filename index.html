@@ -834,9 +834,16 @@
             </button>
         </div>
         
-        <div id="notif-detail-body" class="notif-modal-body">
-            <!-- Diisi otomatis oleh openDetailNotifikasiPopup() -->
+       <div id="notif-detail-body" class="notif-modal-body">
+    <!-- Diisi otomatis oleh openDetailNotifikasiPopup() -->
+    <div id="notif-detail-map-section" class="notif-detail-map-section" style="display: none;">
+        <div class="notif-detail-map-header">
+            <span><i class="fas fa-map-location-dot" style="color: var(--emerald-600); margin-right: 4px;"></i> Peta Lokasi Kejadian</span>
+            <span id="notif-detail-map-coord" class="notif-detail-map-coord">-</span>
         </div>
+        <div id="notif-detail-map-canvas"></div>
+    </div>
+</div>
         
         <div class="notif-modal-footer">
     <span style="font-size: 11px; color: var(--slate-500); font-weight: 600;">
@@ -1386,6 +1393,20 @@
             <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
         </button>
         
+         <!-- Tombol Integrasi Whatsapp (Sheet Integrasi) -->
+ <button type="button" data-menu-key="Integrasi Whatsapp" onclick="openIntegrasiWhatsappModal()" class="pengaturan-action-card tap-scale">
+     <div class="pengaturan-action-left">
+         <div class="pengaturan-action-icon" style="background: linear-gradient(135deg, #059669, #10b981); color: #ffffff;">
+             <i class="fab fa-whatsapp"></i>
+         </div>
+         <div>
+             <div class="pengaturan-action-title">Integrasi Whatsapp</div>
+             <div class="pengaturan-action-desc">Kelola Nomor Token &amp; Nomor Whatsapp untuk Integrasi</div>
+         </div>
+     </div>
+     <i class="fas fa-chevron-right" style="color: var(--slate-400); font-size: 0.8rem;"></i>
+ </button>
+        
         <!-- Tombol Pop-up Pengaturan Nomor Darurat (Sheet Nomor Darurat) -->
         <button type="button" data-menu-key="Nomor Darurat" onclick="openNomorDaruratPopupModal()" class="pengaturan-action-card tap-scale">
             <div class="pengaturan-action-left">
@@ -1522,7 +1543,6 @@
     </div>
 </div>
 
-</div>
 
 <!-- ========================================================= -->
 <!-- VIEW 5: SATRIA SARPRAS (Halaman Baru)                     -->
@@ -2192,6 +2212,44 @@
 </div>
 
 <!-- ========================================================= -->
+<!-- POP-UP MODERN INTEGRASI WHATSAPP (SHEET: Integrasi)       -->
+<!-- ========================================================= -->
+<div id="modal-integrasi-whatsapp" class="wa-int-backdrop" onclick="closeIntegrasiWhatsappModal()">
+    <div class="wa-int-card" onclick="event.stopPropagation()">
+        <div class="wa-int-header">
+            <div style="display: flex; align-items: center; gap: 0.8rem; min-width: 0;">
+                <div class="wa-int-icon-badge">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div style="min-width: 0;">
+                    <h3 style="font-size: 1rem; font-weight: 900; margin: 0; letter-spacing: -0.01em;">Integrasi Whatsapp</h3>
+                    <p style="font-size: 0.7rem; color: #d1fae5; margin: 2px 0 0;">
+                        Integrasi <code style="background: rgba(255,255,255,0.18); padding: 1px 6px; border-radius: 6px; color: #fff;">Fonnte</code> &bull; Edit Token &amp; Nomor WA
+                    </p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.45rem;">
+                <button type="button" onclick="loadIntegrasiWhatsappData(false)" class="wa-int-close-btn" title="Muat Ulang Data">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button type="button" onclick="closeIntegrasiWhatsappModal()" class="wa-int-close-btn" title="Tutup">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="integrasi-wa-body" class="wa-int-body rekap-custom-scroll">
+            <div style="text-align: center; padding: 2.25rem 0;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 1.85rem; color: #059669;"></i>
+                <p style="margin-top: 0.7rem; font-size: 0.78rem; font-weight: 600; color: #64748b;">
+                    Memuat data dari sheet Integrasi...
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================= -->
 <!-- MODAL POP-UP PENGATURAN NOMOR DARURAT (REALTIME SHEET)    -->
 <!-- ========================================================= -->
 <div id="nomorDaruratPopupModal" class="nd-modal-backdrop hidden" onclick="if(event.target===this) closeNomorDaruratPopupModal()">
@@ -2385,6 +2443,8 @@
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbxh90VjKCuQb3fk-gHyHscm7TK3P9_CifGQtpDIWj9zj21GrFS8rGwp76TIKKDAmSJgxA/exec';
 
 let currentLoggedInAdminDetail = null;
+let notifDetailMapInstance = null;
+let notifDetailMapMarker = null;
 
 // State hak akses menu berdasarkan role akun login
 let allowedMenuKeysSet = new Set();
@@ -13157,13 +13217,137 @@ ${rawFoto ? `
         <span class="notif-field-val">${alamatVal}</span>
     </div>
 </div>
+
+<div id="notif-detail-map-section" class="notif-detail-map-section" style="display: none;">
+    <div class="notif-detail-map-header">
+        <span><i class="fas fa-map-location-dot" style="color: var(--emerald-600); margin-right: 4px;"></i> Peta Lokasi Kejadian</span>
+        <span id="notif-detail-map-coord" class="notif-detail-map-coord">-</span>
+    </div>
+    <div id="notif-detail-map-canvas"></div>
+</div>
 `;
 
 const backdrop = document.getElementById('modal-detail-notifikasi');
 backdrop.classList.add('show');
+
+renderNotifDetailMap(row, kategoriVal);
+}
+
+function extractCoordFromPengaduanColK(item) {
+    let rawCoord = '';
+
+    if (Array.isArray(item)) {
+        rawCoord = item[10] ?? '';
+    } else if (item && typeof item === 'object') {
+        rawCoord =
+            item.koordinat ??
+            item.titikKoordinat ??
+            item.lokasiGps ??
+            item.gps ??
+            item.kolomK ??
+            item[10] ??
+            '';
+    }
+
+    const str = String(rawCoord || '').trim();
+    if (!str || str === '-') return null;
+
+    const urlMatch = str.match(/[@?&](?:q=|ll=)?(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+    if (urlMatch) {
+        const lat = parseFloat(urlMatch[1]);
+        const lng = parseFloat(urlMatch[2]);
+        if (isValidLatLng(lat, lng)) return { lat, lng, raw: str };
+    }
+
+    const pairMatch = str.match(/(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)/);
+    if (pairMatch) {
+        const lat = parseFloat(pairMatch[1]);
+        const lng = parseFloat(pairMatch[2]);
+        if (isValidLatLng(lat, lng)) return { lat, lng, raw: str };
+    }
+
+    return null;
+}
+
+function isValidLatLng(lat, lng) {
+    return Number.isFinite(lat) && Number.isFinite(lng) &&
+           lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180 &&
+           !(lat === 0 && lng === 0);
+}
+
+function renderNotifDetailMap(item, judulLabel = 'Lokasi Pengaduan') {
+    const bodyEl = document.getElementById('notif-detail-body');
+    const mapSection = document.getElementById('notif-detail-map-section');
+    const coordBadge = document.getElementById('notif-detail-map-coord');
+    if (!bodyEl || !mapSection) return;
+
+    destroyNotifDetailMap();
+
+    // Pindahkan wadah peta bawaan ke posisi paling bawah di dalam #notif-detail-body
+    bodyEl.appendChild(mapSection);
+
+    const coord = extractCoordFromPengaduanColK(item);
+    if (!coord) {
+        mapSection.style.display = 'none';
+        return;
+    }
+
+    mapSection.style.display = 'block';
+    if (coordBadge) {
+        coordBadge.textContent = `${coord.lat.toFixed(6)}, ${coord.lng.toFixed(6)}`;
+    }
+
+    // Reset isi canvas lama sebelum menginisialisasi Leaflet baru
+    const oldCanvas = document.getElementById('notif-detail-map-canvas');
+    if (oldCanvas) {
+        const freshCanvas = document.createElement('div');
+        freshCanvas.id = 'notif-detail-map-canvas';
+        oldCanvas.replaceWith(freshCanvas);
+    }
+
+    if (typeof L === 'undefined') {
+        const fallbackCanvas = document.getElementById('notif-detail-map-canvas');
+        if (fallbackCanvas) {
+            fallbackCanvas.className = 'notif-detail-map-empty';
+            fallbackCanvas.textContent = 'Library peta (Leaflet) belum termuat.';
+        }
+        return;
+    }
+
+    setTimeout(() => {
+        const canvasEl = document.getElementById('notif-detail-map-canvas');
+        if (!canvasEl) return;
+
+        notifDetailMapInstance = L.map('notif-detail-map-canvas', {
+            center: [coord.lat, coord.lng],
+            zoom: 16,
+            zoomControl: true
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap',
+            maxZoom: 19
+        }).addTo(notifDetailMapInstance);
+
+        notifDetailMapMarker = L.marker([coord.lat, coord.lng])
+            .addTo(notifDetailMapInstance)
+            .bindPopup(`<strong>${judulLabel}</strong><br><small>${coord.lat.toFixed(6)}, ${coord.lng.toFixed(6)}</small>`)
+            .openPopup();
+
+        notifDetailMapInstance.invalidateSize();
+    }, 120);
+}
+
+function destroyNotifDetailMap() {
+if (notifDetailMapInstance) {
+notifDetailMapInstance.remove();
+notifDetailMapInstance = null;
+notifDetailMapMarker = null;
+}
 }
 
 function closeDetailNotifikasiModal() {
+destroyNotifDetailMap();
 const backdrop = document.getElementById('modal-detail-notifikasi');
 if (backdrop) {
 backdrop.classList.remove('show');
@@ -17276,6 +17460,237 @@ async function syncNotifikasiPengaduanImmediately() {
     }
     if (typeof applyHakAksesMenu === 'function') {
         try { applyHakAksesMenu(); } catch (_) {}
+    }
+}
+ 
+let globalIntegrasiWaRows = [];
+
+function openIntegrasiWhatsappModal() {
+    const modal = document.getElementById('modal-integrasi-whatsapp');
+    if (!modal) return;
+    modal.style.display = 'flex';
+    requestAnimationFrame(() => {
+        modal.classList.add('show');
+    });
+    loadIntegrasiWhatsappData(true);
+}
+
+function closeIntegrasiWhatsappModal() {
+    const modal = document.getElementById('modal-integrasi-whatsapp');
+    if (!modal) return;
+    modal.classList.remove('show');
+    setTimeout(() => {
+        if (!modal.classList.contains('show')) {
+            modal.style.display = 'none';
+        }
+    }, 280);
+}
+
+async function fetchIntegrasiRowsFromGas() {
+    const actionsToTry = ['getIntegrasi', 'getIntegrasiWhatsapp', 'getIntegrasiWA'];
+    for (const act of actionsToTry) {
+        try {
+            const resp = await fetch(`${GAS_URL}?action=${encodeURIComponent(act)}`);
+            const json = await resp.json();
+            if (json && json.status === 'success' && Array.isArray(json.data)) {
+                return json.data;
+            }
+        } catch (_) {}
+    }
+    throw new Error('Tidak dapat mengambil data dari sheet Integrasi.');
+}
+
+async function loadIntegrasiWhatsappData(showLoading = true) {
+    const bodyEl = document.getElementById('integrasi-wa-body');
+    if (!bodyEl) return;
+    
+    if (showLoading) {
+        bodyEl.innerHTML = `
+            <div style="text-align: center; padding: 2.25rem 0;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 1.85rem; color: #059669;"></i>
+                <p style="margin-top: 0.7rem; font-size: 0.78rem; font-weight: 600; color: #64748b;">
+                    Memuat data dari sheet Integrasi...
+                </p>
+            </div>
+        `;
+    }
+    
+    try {
+        const rawRows = await fetchIntegrasiRowsFromGas();
+        globalIntegrasiWaRows = rawRows.map((row, idx) => {
+            if (Array.isArray(row)) {
+                return {
+                    rowIndex: row._rowIndex || (idx + 2),
+                    nomorToken: String(row[0] ?? '').trim(),
+                    nomorWhatsapp: String(row[1] ?? '').trim()
+                };
+            }
+            return {
+                rowIndex: row.rowIndex || (idx + 2),
+                nomorToken: String(row.nomorToken ?? row.token ?? row.kolomA ?? row[0] ?? '').trim(),
+                nomorWhatsapp: String(row.nomorWhatsapp ?? row.whatsapp ?? row.noWa ?? row.kolomB ?? row[1] ?? '').trim()
+            };
+        });
+        
+        renderIntegrasiWhatsappCards();
+    } catch (err) {
+        console.error(err);
+        bodyEl.innerHTML = `
+            <div style="text-align: center; padding: 2rem 1rem; background: #fef2f2; border: 1px solid #fecaca; border-radius: 1rem; color: #b91c1c;">
+                <i class="fas fa-exclamation-circle" style="font-size: 1.5rem; margin-bottom: 0.4rem;"></i>
+                <p style="font-size: 0.78rem; font-weight: 700; margin: 0;">${err.message || 'Gagal memuat data sheet Integrasi.'}</p>
+            </div>
+        `;
+    }
+}
+
+function escapeHtmlAttr(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+function renderIntegrasiWhatsappCards() {
+    const bodyEl = document.getElementById('integrasi-wa-body');
+    if (!bodyEl) return;
+    
+    if (!globalIntegrasiWaRows.length) {
+        bodyEl.innerHTML = `
+            <div style="text-align: center; padding: 2rem 1rem; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 1rem; color: #64748b;">
+                <i class="fab fa-whatsapp" style="font-size: 1.75rem; color: #10b981; margin-bottom: 0.45rem;"></i>
+                <p style="font-size: 0.8rem; font-weight: 700; margin: 0;">Belum ada data pada sheet Integrasi.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    bodyEl.innerHTML = globalIntegrasiWaRows.map((item, i) => {
+        const tokenInputId = `wa-token-input-${i}`;
+        const waInputId = `wa-number-input-${i}`;
+        const saveBtnId = `wa-save-btn-${i}`;
+        
+        return `
+            <form class="wa-int-item-card" style="animation-delay: ${Math.min(i * 0.06, 0.3)}s;" onsubmit="handleSaveIntegrasiWhatsapp(event, ${i})">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #e2e8f0;">
+                    <span style="font-size: 0.78rem; font-weight: 900; color: #0f172a;">
+                        <i class="fas fa-key" style="color: #059669; margin-right: 5px;"></i> Konfigurasi #${i + 1}
+                    </span>
+                </div>
+
+                <div style="margin-bottom: 0.75rem;">
+                    <label class="wa-int-field-label" for="${tokenInputId}">
+                        <span>Nomor Token</span>
+                    </label>
+                    <div class="wa-int-input-group">
+                        <input
+                            type="password"
+                            id="${tokenInputId}"
+                            class="wa-int-input"
+                            value="${escapeHtmlAttr(item.nomorToken)}"
+                            placeholder="Masukkan Nomor Token..."
+                            required
+                        >
+                        <button type="button" class="wa-int-eye-btn" onclick="toggleWaTokenVisibility('${tokenInputId}', this)" title="Tampilkan / Sembunyikan Token">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="wa-int-field-label" for="${waInputId}">
+                        <span>Nomor Whatsapp</span>
+                    </label>
+                    <div class="wa-int-input-group">
+                        <input
+                            type="text"
+                            id="${waInputId}"
+                            class="wa-int-input"
+                            style="padding-right: 0.85rem;"
+                            value="${escapeHtmlAttr(item.nomorWhatsapp)}"
+                            placeholder="Contoh: 6281234567890"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" id="${saveBtnId}" class="wa-int-save-btn">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Simpan Perubahan</span>
+                </button>
+            </form>
+        `;
+    }).join('');
+}
+
+function toggleWaTokenVisibility(inputId, btnEl) {
+    const inputEl = document.getElementById(inputId);
+    if (!inputEl) return;
+    const isPass = inputEl.type === 'password';
+    inputEl.type = isPass ? 'text' : 'password';
+    if (btnEl) {
+        btnEl.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+    }
+}
+
+async function handleSaveIntegrasiWhatsapp(event, index) {
+    event.preventDefault();
+    const rowMeta = globalIntegrasiWaRows[index];
+    if (!rowMeta) return;
+    
+    const tokenEl = document.getElementById(`wa-token-input-${index}`);
+    const waEl = document.getElementById(`wa-number-input-${index}`);
+    const saveBtn = document.getElementById(`wa-save-btn-${index}`);
+    
+    const nomorToken = tokenEl ? tokenEl.value.trim() : '';
+    const nomorWhatsapp = waEl ? waEl.value.trim() : '';
+    
+    if (!nomorToken || !nomorWhatsapp) {
+        if (typeof showToastNotification === 'function') {
+            showToastNotification('Peringatan', 'Nomor Token dan Nomor Whatsapp wajib diisi.', 'warning');
+        }
+        return;
+    }
+    
+    const originalBtnHtml = saveBtn ? saveBtn.innerHTML : '';
+    if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Menyimpan...</span>';
+    }
+    
+    try {
+        const resp = await fetch(GAS_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+                action: 'editIntegrasi',
+                rowIndex: rowMeta.rowIndex,
+                nomorToken: nomorToken,
+                nomorWhatsapp: nomorWhatsapp
+            })
+        });
+        const res = await resp.json();
+        
+        if (res && res.status === 'success') {
+            globalIntegrasiWaRows[index].nomorToken = nomorToken;
+            globalIntegrasiWaRows[index].nomorWhatsapp = nomorWhatsapp;
+            if (typeof showToastNotification === 'function') {
+                showToastNotification('Berhasil Disimpan', res.message || 'Data Integrasi Whatsapp berhasil diperbarui.', 'success');
+            }
+        } else {
+            throw new Error((res && res.message) || 'Gagal menyimpan perubahan ke sheet Integrasi.');
+        }
+    } catch (err) {
+        console.error(err);
+        if (typeof showToastNotification === 'function') {
+            showToastNotification('Gagal Menyimpan', err.message || 'Terjadi kesalahan jaringan.', 'warning');
+        }
+    } finally {
+        if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = originalBtnHtml || '<i class="fas fa-check-circle"></i> <span>Simpan Perubahan</span>';
+        }
     }
 }
  
