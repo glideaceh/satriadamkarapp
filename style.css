@@ -6535,3 +6535,246 @@ body:not(.riwayat-active) #riwayat-load-more-trigger,
         gap: 0.3rem;
     }
 }
+
+/* Tambahkan di dalam <style> */
+.notif-detail-map-section {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--slate-200, #e2e8f0);
+}
+.notif-detail-map-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--slate-800, #1e293b);
+}
+.notif-detail-map-coord {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--emerald-700, #047857);
+    background: var(--emerald-50, #ecfdf5);
+    padding: 2px 8px;
+    border-radius: 9999px;
+}
+#notif-detail-map-canvas {
+    width: 100%;
+    height: 230px;
+    border-radius: 0.875rem;
+    overflow: hidden;
+    border: 1px solid var(--slate-200, #e2e8f0);
+    background: var(--slate-100, #f1f5f9);
+    z-index: 1;
+}
+.notif-detail-map-empty {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 0.875rem;
+    background: var(--slate-50, #f8fafc);
+    border: 1px dashed var(--slate-300, #cbd5e1);
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--slate-500, #64748b);
+    font-weight: 600;
+}
+
+/* Pop-up Integrasi WhatsApp Modern & Smooth */
+.wa-int-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wa-int-backdrop.show {
+    display: flex !important;
+    opacity: 1 !important;
+}
+.wa-int-card {
+    width: 100%;
+    max-width: 31rem;
+    max-height: 88vh;
+    background: #ffffff;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 28px 60px -15px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    transform: translateY(18px) scale(0.96);
+    transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.wa-int-backdrop.show .wa-int-card {
+    transform: translateY(0) scale(1);
+}
+.wa-int-header {
+    background: linear-gradient(135deg, #064e3b 0%, #059669 52%, #10b981 100%);
+    color: #ffffff;
+    padding: 1.15rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    position: relative;
+    overflow: hidden;
+}
+.wa-int-header::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    top: -45px;
+    right: -35px;
+    pointer-events: none;
+}
+.wa-int-icon-badge {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.95rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+.wa-int-close-btn {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+    position: relative;
+    z-index: 2;
+}
+.wa-int-close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+.wa-int-body {
+    padding: 1.25rem 1.35rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.wa-int-item-card {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 1.15rem;
+    padding: 1rem;
+    box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    animation: waCardFadeIn 0.35s ease both;
+}
+.wa-int-item-card:hover {
+    border-color: #6ee7b7;
+    box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.16);
+    transform: translateY(-2px);
+}
+@keyframes waCardFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.wa-int-field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.01em;
+}
+.wa-int-col-tag {
+    font-size: 10px;
+    font-weight: 800;
+    color: #047857;
+    background: #d1fae5;
+    padding: 1px 7px;
+    border-radius: 9999px;
+}
+.wa-int-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.wa-int-input {
+    width: 100%;
+    padding: 0.68rem 2.5rem 0.68rem 0.85rem;
+    border-radius: 0.8rem;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.wa-int-input:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+.wa-int-eye-btn {
+    position: absolute;
+    right: 0.55rem;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+.wa-int-eye-btn:hover {
+    color: #059669;
+    background: #ecfdf5;
+}
+.wa-int-save-btn {
+    width: 100%;
+    margin-top: 0.85rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.85rem;
+    border: none;
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 10px 20px -6px rgba(5, 150, 105, 0.45);
+    transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.wa-int-save-btn:hover:not(:disabled) {
+    filter: brightness(1.04);
+    box-shadow: 0 14px 24px -6px rgba(5, 150, 105, 0.55);
+}
+.wa-int-save-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+.wa-int-save-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
