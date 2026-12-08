@@ -2542,23 +2542,26 @@ document.addEventListener("DOMContentLoaded", async function() {
         });
     });
     
-   if (!isAdminSessionAuthenticated()) {
-    hideAppPreloader();
-    setAuthLockState(false);
-} else {
-    setAuthLockState(true);
-    showAppPreloader('Memuat informasi akun, pengaturan aplikasi, & notifikasi...');
-    await preloadInitialAppData();
-    hideAppPreloader();
-    
-    // Jika tab tersimpan adalah 'beranda', arahkan ke tab non-beranda (misal 'notifikasi')
-    const savedTab = localStorage.getItem('activeDamkarTab');
-    const initialTab = (!savedTab || savedTab === 'beranda') ? 'notifikasi' : savedTab;
-    if (typeof switchTab === 'function') {
-        switchTab(initialTab);
+    if (!isAdminSessionAuthenticated()) {
+        hideAppPreloader();
+        setAuthLockState(false);
+    } else {
+        if (typeof resetSessionExpiryAlertFlag === 'function') {
+            resetSessionExpiryAlertFlag();
+        }
+        setAuthLockState(true);
+        showAppPreloader('Memuat informasi akun, pengaturan aplikasi, & notifikasi...');
+        await preloadInitialAppData();
+        hideAppPreloader();
+        
+        // Tetap pertahankan halaman 'beranda' jika sedang di beranda saat refresh
+        const savedTab = localStorage.getItem('activeDamkarTab');
+        const initialTab = savedTab || 'beranda';
+        if (typeof switchTab === 'function') {
+            switchTab(initialTab);
+        }
+        await syncNotifikasiPengaduanImmediately();
     }
-    await syncNotifikasiPengaduanImmediately();
-}
     
     // Hentikan proses interval saat pengguna sedang mengisi form autentikasi
     setInterval(function() {
@@ -2787,46 +2790,122 @@ function updateAppPreloaderStatus(statusText) {
     if (statusEl && statusText) statusEl.textContent = statusText;
 }
 
-async function preloadInitialAppData() {
-    if (isInitialDataPreloading) return;
-    isInitialDataPreloading = true;
-    
-    const safeRun = async (label, fn) => {
-        if (typeof fn !== 'function') return;
-        updateAppPreloaderStatus(`Memuat ${label}...`);
-        try {
-            await fn();
-        } catch (err) {
-            console.warn(`Gagal preload ${label}:`, err);
-        }
+function applyAdminProfileToUI(profileData) {
+    if (!profileData || typeof profileData !== 'object') return;
+    currentLoggedInAdminDetail = {
+        ...(currentLoggedInAdminDetail || {}),
+        ...profileData
     };
     
-    try {
-        // 1. Prioritas utama: Notifikasi (badge + data), Pengaturan Aplikasi & Informasi Akun
-        await Promise.allSettled([
-            safeRun('notifikasi pengaduan', () => syncNotifikasiPengaduanImmediately()),
-            safeRun('pengaturan aplikasi', () => initPengaturanPage()),
-            safeRun('informasi akun', async () => {
-                if (typeof loadProfilAdminData === 'function') return loadProfilAdminData();
-                if (typeof loadAkunAdminData === 'function') return loadAkunAdminData();
-            })
-        ]);
+    const nama = profileData.nama || profileData.name || 'Admin Utama';
+    const username = profileData.username || 'admin';
+    const email = profileData.email || '-';
+    const noHp = profileData.noHp || profileData.telepon || profileData.hp || '-';
+    const label = profileData.label || profileData.role || 'Administrator';
+    const subInfo = profileData.sub || profileData.sektor || label;
+    const rawFoto = profileData.foto || profileData.fotoUrl || profileData.avatar || '';
+    const fotoSrc = (typeof getDirectImageUrl === 'function' && rawFoto) ?
+        getDirectImageUrl(rawFoto) :
+        (rawFoto || 'https://placehold.co/120x120/1e3a8a/ffffff?text=AD');
+    
+    // 1. Profil di navbar/sidebar kiri bagian bawah & mobile
+    const sidebarAvatar = document.getElementById('admin-sidebar-avatar');
+    const sidebarName = document.getElementById('admin-sidebar-name');
+    const sidebarSub = document.getElementById('admin-sidebar-sub');
+    const mobileAvatar = document.getElementById('admin-mobile-avatar');
+    
+    if (sidebarAvatar) sidebarAvatar.src = fotoSrc;
+    if (sidebarName) sidebarName.textContent = nama;
+    if (sidebarSub) sidebarSub.textContent = subInfo;
+    if (mobileAvatar) mobileAvatar.src = fotoSrc;
+    
+    // 2. Card profil di halaman Pengaturan Aplikasi
+    const pFoto = document.getElementById('pengaturan-foto-img');
+    const pLabel = document.getElementById('pengaturan-label-text');
+    const pNama = document.getElementById('pengaturan-nama-text');
+    const pUserSub = document.getElementById('pengaturan-username-sub');
+    const pUserVal = document.getElementById('pengaturan-username-val');
+    const pEmailVal = document.getElementById('pengaturan-email-val');
+    const pNoHpVal = document.getElementById('pengaturan-nohp-val');
+    
+    if (pFoto) pFoto.src = fotoSrc;
+    if (pLabel) pLabel.textContent = label;
+    if (pNama) pNama.textContent = nama;
+    if (pUserSub) pUserSub.textContent = `@${username}`;
+    if (pUserVal) pUserVal.textContent = username;
+    if (pEmailVal) pEmailVal.textContent = email;
+    if (pNoHpVal) pNoHpVal.textContent = noHp;
+}
+
+async function loadAndSyncAdminProfile() {
+    if (currentLoggedInAdminDetail) {
+        applyAdminProfileToUI(currentLoggedInAdminDetail);
+    }
+    if (typeof loadProfilAdminData === 'function') {
+        await loadProfilAdminData();
+    } else if (typeof loadAkunAdminData === 'function') {
+        await loadAkunAdminData();
+    }
+    if (currentLoggedInAdminDetail) {
+        applyAdminProfileToUI(currentLoggedInAdminDetail);
+    }
+}
+
+async function preloadNotifikasiAndProfileConcurrently() {
+    await Promise.allSettled([
+        typeof syncNotifikasiPengaduanImmediately === 'function' ?
+        syncNotifikasiPengaduanImmediately() :
+        Promise.resolve(),
+        typeof loadNotifikasiPengaduanData === 'function' ?
+        loadNotifikasiPengaduanData(true, false) :
+        Promise.resolve(),
+        loadAndSyncAdminProfile(),
+        typeof initPengaturanPage === 'function' ?
+        initPengaturanPage() :
+        Promise.resolve()
+    ]);
+}
+
+async function preloadInitialAppData() {
+        if (isInitialDataPreloading) return;
+        isInitialDataPreloading = true;
         
-        // 2. Data modul operasional lainnya
-        await Promise.allSettled([
-            safeRun('laporan warga', () => loadLaporanWargaData()),
-            safeRun('data anggota', () => loadAnggotaData()),
-            safeRun('data armada & pos', async () => {
-                await Promise.allSettled([
-                    typeof loadArmadaTableData === 'function' ? loadArmadaTableData() : Promise.resolve(),
-                    typeof loadPosTableData === 'function' ? loadPosTableData() : Promise.resolve()
-                ]);
-            }),
-            safeRun('media & berita', () => loadMediaBeritaData())
-        ]);
+        const safeRun = async (label, fn) => {
+            if (typeof fn !== 'function') return;
+            updateAppPreloaderStatus(`Memuat ${label}...`);
+            try {
+                await fn();
+            } catch (err) {
+                console.warn(`Gagal preload ${label}:`, err);
+            }
+        };
         
-        // Sinkronkan ulang badge & tampilan notifikasi setelah semua data siap
+        try {
+            // 1. Prioritas utama: Notifikasi, Profil Sidebar & Card Pengaturan dimuat berbarengan
+            await Promise.allSettled([
+                safeRun('notifikasi & profil akun', () => preloadNotifikasiAndProfileConcurrently()),
+                safeRun('pengaturan aplikasi', () => initPengaturanPage()),
+                safeRun('informasi profil akun', () => loadAndSyncAdminProfile())
+            ]);
+            
+            // 2. Data modul operasional lainnya
+            await Promise.allSettled([
+                safeRun('laporan warga', () => loadLaporanWargaData()),
+                safeRun('data anggota', () => loadAnggotaData()),
+                safeRun('data armada & pos', async () => {
+                    await Promise.allSettled([
+                        typeof loadArmadaTableData === 'function' ? loadArmadaTableData() : Promise.resolve(),
+                        typeof loadPosTableData === 'function' ? loadPosTableData() : Promise.resolve()
+                    ]);
+                }),
+                safeRun('media & berita', () => loadMediaBeritaData())
+            ]);
+        
+// Sinkronkan ulang badge, tampilan notifikasi & profil setelah semua data siap
         await syncNotifikasiPengaduanImmediately();
+        if (currentLoggedInAdminDetail) {
+            applyAdminProfileToUI(currentLoggedInAdminDetail);
+        }
         hasCompletedInitialPreload = true;
     } finally {
         isInitialDataPreloading = false;
@@ -2834,24 +2913,36 @@ async function preloadInitialAppData() {
 }
 
 async function onAdminLoginSuccess(targetTab = 'notifikasi') {
+    resetSessionExpiryAlertFlag();
     hasCompletedInitialPreload = false;
     if (typeof setAuthLockState === 'function') {
         setAuthLockState(true);
     }
-    showAppPreloader('Login berhasil! Memuat informasi akun, pengaturan aplikasi, & notifikasi...');
+    showAppPreloader('Memverifikasi & memuat halaman notifikasi serta profil akun...');
     await preloadInitialAppData();
     hideAppPreloader();
     
-    const safeTab = (!targetTab || targetTab === 'beranda') ? 'notifikasi' : targetTab;
-    localStorage.setItem('activeDamkarTab', safeTab);
+    const nextTab = targetTab || 'notifikasi';
+    localStorage.setItem('activeDamkarTab', nextTab);
     if (typeof switchTab === 'function') {
-        switchTab(safeTab);
+        switchTab(nextTab);
     }
     await syncNotifikasiPengaduanImmediately();
 }
 
+let hasShownSessionExpiredToast = false;
+let isHandlingSessionExpiry = false;
+
+function resetSessionExpiryAlertFlag() {
+    hasShownSessionExpiredToast = false;
+    isHandlingSessionExpiry = false;
+}
+
 function forceAutoLogoutOnSessionExpired(messageText = 'Sesi Anda telah berakhir. Silakan login kembali.') {
-    // Hentikan semua interval yang sedang berjalan
+    if (isHandlingSessionExpiry) return;
+    isHandlingSessionExpiry = true;
+    
+    // Hentikan seluruh interval yang berjalan
     if (typeof notifikasiIntervalId !== 'undefined' && notifikasiIntervalId) {
         clearInterval(notifikasiIntervalId);
         notifikasiIntervalId = null;
@@ -2874,6 +2965,7 @@ function forceAutoLogoutOnSessionExpired(messageText = 'Sesi Anda telah berakhir
     allowedMenuKeysSet = new Set();
     isFullMenuAccess = false;
     
+    // Hapus token & sesi aktif agar otomatis ter-logout
     setStoredAuthToken('');
     localStorage.removeItem('activeDamkarTab');
     
@@ -2886,22 +2978,33 @@ function forceAutoLogoutOnSessionExpired(messageText = 'Sesi Anda telah berakhir
     
     hideAppPreloader();
     
-    if (!isUserTypingAuthForm) {
-        if (typeof clearAdminAuthSession === 'function') {
-            clearAdminAuthSession();
-        }
-        if (typeof setAuthLockState === 'function') {
-            setAuthLockState(false);
-        }
+    if (typeof clearAdminAuthSession === 'function') {
+        try { clearAdminAuthSession(); } catch (_) {}
+    }
+    if (typeof setAuthLockState === 'function') {
+        try { setAuthLockState(false); } catch (_) {}
     }
     
-    if (!isUserTypingAuthForm) {
+    // Pastikan layar autentikasi tampil
+    const authOverlay = document.getElementById('auth-screen-overlay');
+    if (authOverlay) {
+        authOverlay.classList.remove('hidden');
+        authOverlay.style.display = '';
+    }
+    
+    // Tampilkan notifikasi "Sesi Berakhir" hanya 1 kali per periode kedaluwarsa sesi
+    if (!hasShownSessionExpiredToast) {
+        hasShownSessionExpiredToast = true;
         if (typeof showCoolToast === 'function') {
             showCoolToast('Sesi Berakhir', messageText, 'warning');
         } else if (typeof showToastNotification === 'function') {
             showToastNotification('Sesi Berakhir', messageText, 'warning');
         }
     }
+    
+    setTimeout(() => {
+        isHandlingSessionExpiry = false;
+    }, 1500);
 }
 
 function handleUnauthorizedSessionResponse(res) {
@@ -2914,9 +3017,8 @@ function handleUnauthorizedSessionResponse(res) {
         msgLower.includes('unauthorized');
     
     if (res && (res.status === 'unauthorized' || res.code === 401 || isExpiredByText)) {
-        const hadToken = typeof getStoredAuthToken === 'function' ? Boolean(getStoredAuthToken()) : false;
         const msg = (res && res.message) ? res.message : 'Sesi telah berakhir. Silakan login kembali.';
-        forceAutoLogoutOnSessionExpired(hadToken ? msg : 'Sesi telah berakhir. Silakan login kembali.');
+        forceAutoLogoutOnSessionExpired(msg);
         return true;
     }
     return false;
@@ -13806,12 +13908,15 @@ function showToastNotification(title, message, type = 'success') {
     showCoolToast(title, message, normalizedType);
 }
 
-// 1. Proses Login Admin (Bedakan akun belum terdaftar vs password/username salah)
 function handleAdminLogin(e) {
 e.preventDefault();
 const identifier = document.getElementById('login-identifier').value.trim();
 const password = document.getElementById('login-password').value;
 const btn = document.getElementById('btn-submit-login');
+
+if (typeof resetSessionExpiryAlertFlag === 'function') {
+resetSessionExpiryAlertFlag();
+}
 
 btn.disabled = true;
 btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>Memverifikasi Akun...</span>`;
@@ -13830,18 +13935,28 @@ btn.disabled = false;
 btn.innerHTML = `<span>Masuk ke Dashboard</span> <i class="fas fa-arrow-right"></i>`;
 
 if (res.status === 'success') {
+const userObj = res.user || res.data || {};
 const authToken = res.sessionToken || (res.data && res.data.sessionToken) || '';
 if (typeof setStoredAuthToken === 'function') {
 setStoredAuthToken(authToken);
 }
-saveAdminAuthSession(res.user || res.data || {});
-applyAdminSessionToUI(res.user || res.data || {});
+saveAdminAuthSession(userObj);
+applyAdminSessionToUI(userObj);
+if (typeof applyAdminProfileToUI === 'function') {
+applyAdminProfileToUI(userObj);
+}
 setAuthOverlayVisibility(true);
 if (typeof setAuthLockState === 'function') {
-setAuthLockState(true, res.user || res.data || {});
+setAuthLockState(true, userObj);
 }
+
+// Muat berbarengan halaman notifikasi, profil navbar/sidebar bawah, dan card profil pengaturan
+if (typeof preloadNotifikasiAndProfileConcurrently === 'function') {
+preloadNotifikasiAndProfileConcurrently();
+}
+
 forceGoToDashboardHome();
-showCoolToast('Login Berhasil', `Selamat datang kembali, ${(res.user || res.data || {}).nama || 'Admin'}!`, 'success');
+showCoolToast('Login Berhasil', `Selamat datang kembali, ${userObj.nama || 'Admin'}!`, 'success');
 } else {
 const msgLower = String(res.message || '').toLowerCase();
 if (msgLower.includes('belum ada akun') || msgLower.includes('tidak terdaftar') || msgLower.includes('tidak ditemukan')) {
